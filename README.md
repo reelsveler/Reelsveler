@@ -18,7 +18,11 @@ Google Drive `AI 수강생` 폴더의 응답 시트에 쌓입니다.
    `capacity` `fee` `full`(폼에 기록될 문장) `open`(false 면 신청 버튼 비활성)
 2. **폼 연결** — `const FORMS = { basic: {...}, intermediate: {...} }`
    `action` 은 `.../formResponse` 주소, `entries` 는 질문별 `entry.숫자` ID.
-   폼에 질문을 추가/삭제하면 `viewform` HTML 의 `FB_PUBLIC_LOAD_DATA_` 에서 ID를 다시 확인합니다.
+
+   ⚠️ 여기서 `entry` 번호는 폼 HTML의 `FB_PUBLIC_LOAD_DATA_` 에서 **각 항목 배열의 5번째 값
+   (`[질문ID10진수, ...]`)** 입니다. 배열의 첫 번째 숫자는 itemId 라서, 그걸 넣으면
+   Google이 조용히 빈 응답만 저장합니다(에러 없음). 질문ID(16진수, 예 `1ac6ac8e`)를
+   10진수로 바꾼 값이 `entry` 번호입니다.
 
 > Public 저장소입니다. 계좌번호·전화번호 등 개인정보는 이 파일에 넣지 마세요.
 > (입금 계좌는 신청 접수 후 문자/DM으로 개별 안내)

@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#FAF7F2">
 <title>수업 반 고르기 · 릴스블러 AI 클래스</title>
 <meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반 4주 과정의 일정을 확인하고 바로 신청하세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수업 반 고르기 · 릴스블러 AI 클래스">
+<meta property="og:description" content="기초반 원데이(12/9·12/10)와 중급반 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -49,10 +54,12 @@
   .sub{margin:0; color:var(--ink-soft); font-size:15px;}
 
   /* ---------- info accordion ---------- */
-  .info{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .info-group{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .info{margin:0; background:transparent; border:0; border-radius:0; box-shadow:none;}
+  .info + .info{border-top:1px solid var(--line);}
   .info summary{
     list-style:none; display:flex; align-items:center; justify-content:space-between;
-    padding:15px 18px; font-size:14px; font-weight:600; color:var(--ink);
+    padding:15px 18px; font-size:14.5px; font-weight:600; color:var(--ink);
   }
   .info summary::-webkit-details-marker{display:none;}
   .info summary .plus{color:var(--orange); font-size:16px; font-weight:700; transition:transform .2s ease; line-height:1;}
@@ -112,7 +119,7 @@
   }
   .sheet.open{display:flex; align-items:flex-end; justify-content:center;}
   .panel{
-    position:relative; width:100%; max-width:560px; max-height:100%;
+    position:relative; width:100%; max-width:560px; max-height:100%; overscroll-behavior:contain;
     background:var(--cream); border-radius:22px 22px 0 0;
     display:flex; flex-direction:column; overflow:hidden;
     box-shadow:0 -10px 40px rgba(43,38,34,.18);
@@ -133,7 +140,7 @@
   .steps{display:flex; align-items:center; gap:6px; margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink-faint);}
   .steps i{font-style:normal; width:16px; height:16px; border-radius:50%; background:#EDE7DE; color:var(--ink-faint); display:grid; place-items:center; font-size:10px; font-weight:700;}
   .steps i.on{background:var(--orange); color:#fff;}
-  .panel-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:18px 20px calc(26px + var(--safe-b));}
+  .panel-body{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:18px 20px calc(26px + var(--safe-b));}
 
   /* ---------- selected summary ---------- */
   .summary{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:var(--shadow);}
@@ -222,7 +229,8 @@
     <p class="sub">원하시는 반과 일정을 선택해 주세요.</p>
   </header>
 
-  <details class="info">
+  <div class="info-group">
+    <details class="info">
     <summary><span>준비물 안내</span><span class="plus">+</span></summary>
     <div class="body">
       <p>실습 위주로 진행되니 <b>노트북(또는 태블릿)</b>과 충전기를 꼭 챙겨 주세요. 수업 중 사용할 계정 로그인이 미리 되어 있으면 훨씬 수월합니다.</p>
@@ -250,6 +258,7 @@
       <p>일정 변경이 필요하신 경우에는 최대한 빠르게 문자 또는 DM으로 알려 주세요. 자리가 남아 있는 다른 회차로 안내드릴 수 있습니다.</p>
     </div>
   </details>
+  </div>
 
   <div class="sec-title">
     <h2>신청 가능한 수업</h2>
@@ -344,27 +353,27 @@ const FORMS = {
   basic: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSc5G3VgxA_NcAPKmLp616QdkNzA9OIpO3CNbh0sF_gpQJHQJQ/formResponse',
     entries: {
-      course:  'entry.1533166772',
-      name:    'entry.1341472484',
-      contact: 'entry.1161429320',
-      who:     'entry.1118752940',
-      mode:    'entry.1221338849',
-      source:  'entry.1501992606',
-      wish:    'entry.28025017',
-      agree:   'entry.2116643120'
+      course:  'entry.1182159223',
+      name:    'entry.449227918',
+      contact: 'entry.689110638',
+      who:     'entry.1285153885',
+      mode:    'entry.1709292077',
+      source:  'entry.1896918665',
+      wish:    'entry.1540590996',
+      agree:   'entry.1443750945'
     }
   },
   intermediate: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSdWKL30CRtA0V4whjLYx1rCbBKwNFOnjlflxdvlqj8bL8Vi4w/formResponse',
     entries: {
-      course:  'entry.191412814',
-      name:    'entry.1225565935',
-      contact: 'entry.1707069281',
-      who:     'entry.682682664',
-      mode:    'entry.2014374110',
-      source:  'entry.834330094',
-      wish:    'entry.685847261',
-      agree:   'entry.831602441'
+      course:  'entry.1314177880',
+      name:    'entry.2102704323',
+      contact: 'entry.1685974006',
+      who:     'entry.1847514593',
+      mode:    'entry.1844631',
+      source:  'entry.1777504267',
+      wish:    'entry.288300166',
+      agree:   'entry.686657384'
     }
   }
 };
