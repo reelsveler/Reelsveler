@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>수업 반 고르기 · 릴스블러 AI 클래스</title>
+<meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반 4주 과정의 일정을 확인하고 바로 신청하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --cream:#FAF7F2;
+    --cream-deep:#F3EDE4;
+    --card:#FFFFFF;
+    --ink:#2B2622;
+    --ink-soft:#6B625A;
+    --ink-faint:#9A9088;
+    --line:#EAE2D7;
+    --orange:#D97757;
+    --orange-dark:#C25F3F;
+    --orange-tint:#FBEDE6;
+    --green:#4F7A5F;
+    --green-tint:#EAF1EB;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(43,38,34,.04), 0 8px 24px -12px rgba(43,38,34,.16);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  body.locked{overflow:hidden;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 20px 56px;}
+  button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer;}
+  input,textarea{font-family:inherit; font-size:16px; color:inherit;}
+
+  /* ---------- header ---------- */
+  header{padding:28px 0 4px;}
+  .brand{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--orange-dark); letter-spacing:0.02em;}
+  .brand .dot{width:6px; height:6px; border-radius:50%; background:var(--orange); display:inline-block;}
+  h1{font-size:29px; line-height:1.28; font-weight:700; letter-spacing:-0.035em; margin:14px 0 8px;}
+  .sub{margin:0; color:var(--ink-soft); font-size:15px;}
+
+  /* ---------- info accordion ---------- */
+  .info{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .info summary{
+    list-style:none; display:flex; align-items:center; justify-content:space-between;
+    padding:15px 18px; font-size:14px; font-weight:600; color:var(--ink);
+  }
+  .info summary::-webkit-details-marker{display:none;}
+  .info summary .plus{color:var(--orange); font-size:16px; font-weight:700; transition:transform .2s ease; line-height:1;}
+  .info[open] summary .plus{transform:rotate(45deg);}
+  .info .body{padding:0 18px 18px; font-size:14px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:14px; margin:0 0 0;}
+  .info .body b{color:var(--ink); font-weight:600;}
+  .info .body ul{margin:8px 0 0; padding-left:18px;}
+  .info .body li{margin:4px 0;}
+  .info .body p{margin:0 0 8px;}
+  .info .body p:last-child{margin-bottom:0;}
+  .fee-row{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dashed var(--line);}
+  .fee-row:last-of-type{border-bottom:0;}
+  .fee-row span:last-child{font-weight:600; color:var(--ink); white-space:nowrap;}
+
+  /* ---------- section title ---------- */
+  .sec-title{display:flex; align-items:baseline; justify-content:space-between; margin:30px 2px 12px;}
+  .sec-title h2{font-size:15px; font-weight:700; margin:0; letter-spacing:-0.02em;}
+  .sec-title .count{font-size:12.5px; color:var(--ink-faint);}
+
+  /* ---------- class card ---------- */
+  .cards{display:flex; flex-direction:column; gap:14px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 18px 16px; box-shadow:var(--shadow); text-align:left; width:100%;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card:active{transform:scale(.994);}
+  .badges{display:flex; align-items:center; gap:6px; margin-bottom:11px; flex-wrap:wrap;}
+  .badge{font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px; letter-spacing:-0.01em;}
+  .badge.type{background:var(--orange-tint); color:var(--orange-dark);}
+  .badge.type.int{background:#F1EDF7; color:#5C4B7A;}
+  .badge.state{background:var(--green-tint); color:var(--green);}
+  .badge.state.urgent{background:var(--orange); color:#fff;}
+  .badge.state.closed{background:#F0EDE9; color:var(--ink-faint);}
+  .card h3{margin:0 0 6px; font-size:18px; font-weight:700; letter-spacing:-0.03em; line-height:1.35;}
+  .card .where{margin:0; font-size:13.5px; color:var(--ink-soft);}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:13px 0 0;}
+  .chip{font-size:12.5px; font-weight:600; color:var(--ink-soft); background:var(--cream); border:1px solid var(--line); border-radius:8px; padding:5px 9px; letter-spacing:-0.01em;}
+  .card-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:15px; padding-top:14px; border-top:1px solid var(--line); flex-wrap:wrap;}
+  .nums{font-size:12.5px; color:var(--ink-faint); line-height:1.45;}
+  .nums b{display:block; font-size:16px; color:var(--ink); font-weight:700; letter-spacing:-0.02em;}
+  .go{
+    display:inline-flex; align-items:center; gap:6px; flex:none;
+    background:var(--orange); color:#fff; border:0; border-radius:12px;
+    padding:12px 16px; font-size:14px; font-weight:700; letter-spacing:-0.02em;
+    box-shadow:0 6px 14px -8px rgba(217,119,87,.9);
+  }
+  .go:active{background:var(--orange-dark);}
+  .go[disabled]{background:#DED6CB; box-shadow:none; color:#fff; cursor:default;}
+  .foot-note{margin:26px 2px 0; font-size:12.5px; color:var(--ink-faint); line-height:1.6;}
+  .foot-note b{color:var(--ink-soft); font-weight:600;}
+
+  /* ---------- sheet / modal ---------- */
+  .sheet{
+    position:fixed; inset:0; z-index:50; display:none;
+    background:rgba(43,38,34,.38); backdrop-filter:blur(2px);
+  }
+  .sheet.open{display:flex; align-items:flex-end; justify-content:center;}
+  .panel{
+    position:relative; width:100%; max-width:560px; max-height:100%;
+    background:var(--cream); border-radius:22px 22px 0 0;
+    display:flex; flex-direction:column; overflow:hidden;
+    box-shadow:0 -10px 40px rgba(43,38,34,.18);
+  }
+  @media (min-width:600px){
+    .sheet.open{align-items:center; padding:24px;}
+    .panel{border-radius:24px; max-height:calc(100vh - 48px); box-shadow:0 20px 60px rgba(43,38,34,.28);}
+  }
+  .panel-head{
+    flex:none; display:flex; align-items:center; gap:10px;
+    padding:14px 16px; background:var(--cream); border-bottom:1px solid var(--line);
+  }
+  .icon-btn{
+    width:36px; height:36px; flex:none; display:grid; place-items:center;
+    background:#fff; border:1px solid var(--line); border-radius:11px; padding:0;
+  }
+  .icon-btn svg{width:17px; height:17px;}
+  .steps{display:flex; align-items:center; gap:6px; margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink-faint);}
+  .steps i{font-style:normal; width:16px; height:16px; border-radius:50%; background:#EDE7DE; color:var(--ink-faint); display:grid; place-items:center; font-size:10px; font-weight:700;}
+  .steps i.on{background:var(--orange); color:#fff;}
+  .panel-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:18px 20px calc(26px + var(--safe-b));}
+
+  /* ---------- selected summary ---------- */
+  .summary{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:var(--shadow);}
+  .summary .t{display:flex; align-items:center; gap:7px; margin-bottom:8px;}
+  .summary h3{margin:0; font-size:16px; font-weight:700; letter-spacing:-0.03em;}
+  .summary p{margin:0; font-size:13px; color:var(--ink-soft);}
+  .summary .line{display:flex; gap:8px; font-size:13px; color:var(--ink-soft); margin-top:5px;}
+  .summary .line span:first-child{color:var(--ink-faint); flex:none; width:36px;}
+
+  /* ---------- form ---------- */
+  .form{margin-top:22px;}
+  .field{margin-bottom:20px;}
+  .field > label,.legend{display:block; font-size:13.5px; font-weight:700; letter-spacing:-0.02em; margin-bottom:9px;}
+  .legend{display:flex; align-items:baseline; gap:5px;}
+  .req{color:var(--orange); font-size:12px; font-weight:700;}
+  .opt{color:var(--ink-faint); font-size:12px; font-weight:500;}
+  .hint{font-size:12px; color:var(--ink-faint); margin:-4px 0 9px;}
+  input[type=text],input[type=tel],textarea{
+    width:100%; background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:13px 14px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(217,119,87,.14);}
+  input::placeholder,textarea::placeholder{color:#BDB3A8;}
+  textarea{resize:vertical; min-height:92px; line-height:1.6;}
+  .opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt-btn{
+    position:relative; display:inline-flex; align-items:center; gap:6px;
+    background:var(--card); border:1px solid var(--line); border-radius:11px;
+    padding:10px 13px; font-size:14px; color:var(--ink-soft); font-weight:500;
+  }
+  .opt-btn input{position:absolute; opacity:0; pointer-events:none;}
+  .opt-btn.on{border-color:var(--orange); background:var(--orange-tint); color:var(--orange-dark); font-weight:700;}
+  .opt-btn.on::after{content:""; width:5px; height:5px; border-radius:50%; background:var(--orange);}
+  .agree{
+    display:flex; gap:11px; align-items:flex-start;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 15px;
+    font-size:13.5px; color:var(--ink-soft); line-height:1.55; cursor:pointer;
+  }
+  .agree input{position:absolute; opacity:0; pointer-events:none;}
+  .agree .box{
+    flex:none; width:21px; height:21px; margin-top:1px; border-radius:6px;
+    border:1.5px solid #D5CCBF; background:#fff; display:grid; place-items:center;
+  }
+  .agree .box svg{width:13px; height:13px; opacity:0; transform:scale(.6); transition:.15s;}
+  .agree.on{border-color:var(--orange); background:#FFFAF7;}
+  .agree.on .box{background:var(--orange); border-color:var(--orange);}
+  .agree.on .box svg{opacity:1; transform:scale(1);}
+  .agree b{color:var(--ink); font-weight:600;}
+  .err{display:none; color:#C4472B; font-size:12.5px; margin-top:7px; font-weight:600;}
+  .field.invalid .err{display:block;}
+  .field.invalid input,.field.invalid textarea{border-color:#DE8C72;}
+  .submit{
+    width:100%; margin-top:6px; border:0; border-radius:14px; padding:16px;
+    background:var(--orange); color:#fff; font-size:16px; font-weight:700; letter-spacing:-0.02em;
+    box-shadow:0 10px 22px -14px rgba(217,119,87,1);
+  }
+  .submit:active{background:var(--orange-dark);}
+  .submit[disabled]{background:#DED6CB; box-shadow:none;}
+  .privacy{margin:12px 2px 0; font-size:11.5px; color:var(--ink-faint); line-height:1.6; text-align:center;}
+
+  /* ---------- done screen ---------- */
+  .done{text-align:center; padding:34px 4px 8px;}
+  .done .mark{width:64px; height:64px; margin:0 auto 18px; border-radius:50%; background:var(--orange-tint); display:grid; place-items:center;}
+  .done .mark svg{width:30px; height:30px;}
+  .done h2{margin:0 0 10px; font-size:22px; font-weight:700; letter-spacing:-0.035em; line-height:1.35;}
+  .done p{margin:0 auto; max-width:330px; font-size:14px; color:var(--ink-soft); line-height:1.7;}
+  .receipt{margin:22px 0 0; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 16px;}
+  .receipt div{display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:13px;}
+  .receipt div:last-child{border-bottom:0;}
+  .receipt span:first-child{color:var(--ink-faint); flex:none; width:64px;}
+  .receipt span:last-child{color:var(--ink); font-weight:600; word-break:break-all;}
+  .again{width:100%; margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:13px; padding:14px; font-size:14.5px; font-weight:600; color:var(--ink-soft);}
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + var(--safe-b)); transform:translate(-50%, 12px);
+    background:rgba(43,38,34,.92); color:#fff; font-size:13px; font-weight:600;
+    padding:11px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:.22s ease; z-index:80; max-width:88vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot"></span>릴스블러 · AI 클래스</div>
+    <h1>수업 반 고르기</h1>
+    <p class="sub">원하시는 반과 일정을 선택해 주세요.</p>
+  </header>
+
+  <details class="info">
+    <summary><span>준비물 안내</span><span class="plus">+</span></summary>
+    <div class="body">
+      <p>실습 위주로 진행되니 <b>노트북(또는 태블릿)</b>과 충전기를 꼭 챙겨 주세요. 수업 중 사용할 계정 로그인이 미리 되어 있으면 훨씬 수월합니다.</p>
+      <ul>
+        <li>노트북 또는 태블릿 + 충전기</li>
+        <li>스마트폰 (촬영·릴스 실습용)</li>
+        <li>메모할 필기도구, 편한 복장</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="info">
+    <summary><span>수업료 안내</span><span class="plus">+</span></summary>
+    <div class="body">
+      <div class="fee-row"><span>기초반 · AI 클래스 원데이</span><span>5만 원</span></div>
+      <div class="fee-row"><span>중급반 · AI 클래스 4주 과정</span><span>20만 원</span></div>
+      <p style="margin-top:10px">수업료는 <b>선입금</b>으로 확정됩니다. 입금 계좌와 상세 안내는 신청서를 확인한 뒤 문자 또는 DM으로 따로 보내드려요.</p>
+    </div>
+  </details>
+
+  <details class="info">
+    <summary><span>환불 안내</span><span class="plus">+</span></summary>
+    <div class="body">
+      <p>수업료는 선입금으로 확정되며, <b>불참(노쇼) 시에는 환불되지 않습니다.</b></p>
+      <p>일정 변경이 필요하신 경우에는 최대한 빠르게 문자 또는 DM으로 알려 주세요. 자리가 남아 있는 다른 회차로 안내드릴 수 있습니다.</p>
+    </div>
+  </details>
+
+  <div class="sec-title">
+    <h2>신청 가능한 수업</h2>
+    <span class="count" id="courseCount"></span>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <p class="foot-note">
+    신청서를 보내면 <b>접수 확인 후 문자 또는 DM</b>으로 입금 계좌와 준비 사항을 안내드립니다.<br>
+    문의는 인스타그램 <b>@reels_veler</b> DM으로 주세요.
+  </p>
+</div>
+
+<!-- ============ 신청 시트 ============ -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel" id="panel">
+    <div class="panel-head">
+      <button class="icon-btn" id="closeBtn" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <strong id="sheetTitle" style="font-size:15px; letter-spacing:-0.02em;">신청서 작성</strong>
+      <div class="steps" id="steps">
+        <i class="on">1</i><span>반 선택</span>
+        <i class="on">2</i><span>신청서</span>
+        <i>3</i><span>완료</span>
+      </div>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   수업 데이터 — 여기만 고치면 목록이 바뀝니다.
+   form: 'basic' | 'intermediate'  (아래 FORMS 의 키)
+   ===================================================================== */
+const COURSES = [
+  {
+    id: 'basic-wed',
+    form: 'basic',
+    type: '기초반',
+    typeClass: 'type',
+    status: '모집중',
+    statusClass: 'state',
+    title: 'AI 클래스 원데이 (수요일)',
+    place: '12월 9일(수) 10:00~12:30 · 울산 프루베 카페',
+    chips: ['12/9 (수) 10:00'],
+    capacity: '정원 3~4명',
+    fee: '5만 원',
+    full: 'AI 클래스 원데이 (수요일) · 12월 9일(수) 10:00~12:30 · 울산 프루베 카페',
+    open: true
+  },
+  {
+    id: 'basic-thu',
+    form: 'basic',
+    type: '기초반',
+    typeClass: 'type',
+    status: '모집중',
+    statusClass: 'state',
+    title: 'AI 클래스 원데이 (목요일)',
+    place: '12월 10일(목) 09:30~12:00 · 울산 블랙업 카페 옥동점',
+    chips: ['12/10 (목) 09:30'],
+    capacity: '정원 3~4명',
+    fee: '5만 원',
+    full: 'AI 클래스 원데이 (목요일) · 12월 10일(목) 09:30~12:00 · 울산 블랙업 카페 옥동점',
+    open: true
+  },
+  {
+    id: 'inter-4w',
+    form: 'intermediate',
+    type: '중급반 직장인',
+    typeClass: 'type int',
+    status: '마감 임박',
+    statusClass: 'state urgent',
+    title: 'AI 클래스 4주 과정',
+    place: '1월 매주 금요일 18:30~21:00 (4회) · 울산 중구생활문화센터',
+    chips: ['1/8 (금)', '1/15 (금)', '1/22 (금)', '1/29 (금)'],
+    capacity: '정원 6~8명',
+    fee: '20만 원',
+    full: 'AI 클래스 4주 과정 (중급반 직장인) · 1월 매주 금요일 18:30~21:00 · 1/8, 1/15, 1/22, 1/29 · 울산 중구생활문화센터',
+    open: true
+  }
+];
+
+/* =====================================================================
+   Google Forms 연결 정보 (질문별 entry ID)
+   ===================================================================== */
+const FORMS = {
+  basic: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSc5G3VgxA_NcAPKmLp616QdkNzA9OIpO3CNbh0sF_gpQJHQJQ/formResponse',
+    entries: {
+      course:  'entry.1533166772',
+      name:    'entry.1341472484',
+      contact: 'entry.1161429320',
+      who:     'entry.1118752940',
+      mode:    'entry.1221338849',
+      source:  'entry.1501992606',
+      wish:    'entry.28025017',
+      agree:   'entry.2116643120'
+    }
+  },
+  intermediate: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSdWKL30CRtA0V4whjLYx1rCbBKwNFOnjlflxdvlqj8bL8Vi4w/formResponse',
+    entries: {
+      course:  'entry.191412814',
+      name:    'entry.1225565935',
+      contact: 'entry.1707069281',
+      who:     'entry.682682664',
+      mode:    'entry.2014374110',
+      source:  'entry.834330094',
+      wish:    'entry.685847261',
+      agree:   'entry.831602441'
+    }
+  }
+};
+
+/* ---------- tiny helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+const ICON_WHITE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+
+/* ---------- render list ---------- */
+function renderCards() {
+  const box = $('#cards');
+  box.innerHTML = '';
+  COURSES.forEach(c => {
+    const card = el('div', 'card');
+    card.innerHTML = `
+      <div class="badges">
+        <span class="badge ${c.typeClass}">${c.type}</span>
+        <span class="badge ${c.statusClass}">${c.status}</span>
+      </div>
+      <h3>${c.title}</h3>
+      <p class="where">${c.place}</p>
+      <div class="chips">${c.chips.map(d => `<span class="chip">${d}</span>`).join('')}</div>
+      <div class="card-foot">
+        <div class="nums"><b>${c.fee}</b>${c.capacity}</div>
+        <button class="go" data-id="${c.id}" ${c.open ? '' : 'disabled'}>
+          ${c.open ? '이 반 신청' : '마감'}
+          ${c.open ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' : ''}
+        </button>
+      </div>`;
+    box.appendChild(card);
+  });
+  $('#courseCount').textContent = `${COURSES.filter(c => c.open).length}개 반 신청 가능`;
+  box.querySelectorAll('.go').forEach(b => b.addEventListener('click', () => openForm(b.dataset.id)));
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- modal ---------- */
+const sheet = $('#sheet'), panelBody = $('#panelBody');
+let lastFocus = null;
+
+function openSheet() {
+  lastFocus = document.activeElement;
+  sheet.classList.add('open');
+  document.body.classList.add('locked');
+  $('#closeBtn').focus({ preventScroll: true });
+}
+function closeSheet() {
+  sheet.classList.remove('open');
+  document.body.classList.remove('locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+$('#closeBtn').addEventListener('click', closeSheet);
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+/* ---------- step 2: form ---------- */
+function setStep(n) {
+  const marks = $('#steps').querySelectorAll('i');
+  marks.forEach((m, i) => m.classList.toggle('on', i < n));
+}
+
+function openForm(id) {
+  const course = COURSES.find(c => c.id === id);
+  if (!course) return;
+  setStep(2);
+  $('#sheetTitle').textContent = '신청서 작성';
+  panelBody.innerHTML = `
+    <div class="summary">
+      <div class="t">
+        <span class="badge ${course.typeClass}">${course.type}</span>
+        <h3>${course.title}</h3>
+      </div>
+      <div class="line"><span>일정</span><span>${course.chips.join(' · ')}</span></div>
+      <div class="line"><span>장소</span><span>${course.place.split('·').slice(-1)[0].trim()}</span></div>
+      <div class="line"><span>수업료</span><span>${course.fee} (선입금) · ${course.capacity}</span></div>
+    </div>
+
+    <form class="form" id="applyForm" novalidate>
+      <div class="field" id="f-name">
+        <label for="in-name">이름 <span class="req">필수</span></label>
+        <input type="text" id="in-name" name="name" placeholder="성함을 적어 주세요" autocomplete="name" enterkeyhint="next">
+        <div class="err">이름을 적어 주세요.</div>
+      </div>
+
+      <div class="field" id="f-contact">
+        <label for="in-contact">연락처 <span class="req">필수</span></label>
+        <input type="tel" id="in-contact" name="contact" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" enterkeyhint="next">
+        <div class="err">연락처를 정확히 적어 주세요.</div>
+      </div>
+
+      <div class="field" id="f-who">
+        <div class="legend">성별 · 연령대 <span class="opt">복수 선택 가능</span></div>
+        <div class="hint">해당하는 항목을 모두 눌러 주세요.</div>
+        <div class="opts" data-group="gender">
+          ${['여성', '남성'].map(v => `<label class="opt-btn"><input type="checkbox" name="gender" value="${v}">${v}</label>`).join('')}
+        </div>
+        <div class="opts" data-group="age" style="margin-top:8px">
+          ${['30대', '40대', '50대', '60대'].map(v => `<label class="opt-btn"><input type="checkbox" name="age" value="${v}">${v}</label>`).join('')}
+        </div>
+        <div class="err">성별과 연령대를 골라 주세요.</div>
+      </div>
+
+      <div class="field" id="f-mode">
+        <div class="legend">참여 방식 <span class="req">필수</span></div>
+        <div class="opts">
+          ${['오프라인', '온라인'].map(v => `<label class="opt-btn"><input type="radio" name="mode" value="${v}">${v}</label>`).join('')}
+        </div>
+        <div class="err">참여 방식을 골라 주세요.</div>
+      </div>
+
+      <div class="field" id="f-source">
+        <div class="legend">알게 된 경로 <span class="req">필수</span></div>
+        <div class="opts">
+          ${['스레드·인스타·블로그 SNS', '지인 소개'].map(v => `<label class="opt-btn"><input type="radio" name="source" value="${v}">${v}</label>`).join('')}
+        </div>
+        <div class="err">알게 된 경로를 골라 주세요.</div>
+      </div>
+
+      <div class="field" id="f-wish">
+        <label for="in-wish">배우고 싶은 내용 <span class="opt">선택</span></label>
+        <textarea id="in-wish" name="wish" placeholder="궁금한 점이나 배우고 싶은 내용을 자유롭게 적어 주세요." enterkeyhint="done"></textarea>
+      </div>
+
+      <div class="field" id="f-agree">
+        <label class="agree" for="in-agree">
+          <input type="checkbox" id="in-agree" name="agree">
+          <span class="box">${ICON_WHITE}</span>
+          <span><b>수업료 선불 및 환불 규정을 확인했습니다.</b><br>수업료는 선입금으로 확정되며, 불참(노쇼) 시에는 환불되지 않는다는 점을 확인했습니다.</span>
+        </label>
+        <div class="err">확인 체크를 해 주세요.</div>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">신청서 보내기</button>
+      <p class="privacy">입력하신 정보는 수업 안내 목적으로만 사용됩니다.</p>
+    </form>`;
+
+  bindForm(course);
+  panelBody.scrollTop = 0;
+  openSheet();
+}
+
+function bindForm(course) {
+  const form = $('#applyForm');
+
+  // 선택형 버튼 토글
+  form.querySelectorAll('.opt-btn').forEach(btn => {
+    const input = btn.querySelector('input');
+    input.addEventListener('change', () => {
+      btn.classList.toggle('on', input.checked);
+      const field = btn.closest('.field');
+      if (field) field.classList.remove('invalid');
+    });
+  });
+  const agree = $('#in-agree');
+  agree.addEventListener('change', () => {
+    agree.closest('.agree').classList.toggle('on', agree.checked);
+    $('#f-agree').classList.remove('invalid');
+  });
+
+  // 입력 시 에러 지우기
+  ['#in-name', '#in-contact', '#in-wish'].forEach(sel => {
+    $(sel).addEventListener('input', e => {
+      const f = e.target.closest('.field');
+      if (f) f.classList.remove('invalid');
+    });
+  });
+
+  // 연락처 자동 하이픈
+  const contact = $('#in-contact');
+  contact.addEventListener('input', () => {
+    const d = contact.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) contact.value = d;
+    else if (d.length < 8) contact.value = d.length === 3 ? d : d.slice(0, 3) + '-' + d.slice(3);
+    else contact.value = d.slice(0, 3) + '-' + d.slice(3, d.length > 10 ? 7 : 6) + '-' + d.slice(d.length > 10 ? 7 : 6);
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = collect(form);
+    const bad = validate(data);
+    if (bad.length) {
+      bad.forEach(sel => $(sel).classList.add('invalid'));
+      const first = $(bad[0]);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('필수 항목을 확인해 주세요.');
+      return;
+    }
+    send(course, data);
+  });
+}
+
+function collect(form) {
+  const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+  const multi = n => Array.from(form.querySelectorAll(`[name="${n}"]:checked`)).map(x => x.value);
+  return {
+    name: $('#in-name').value.trim(),
+    contact: $('#in-contact').value.trim(),
+    gender: multi('gender'),
+    age: multi('age'),
+    mode: val('mode'),
+    source: val('source'),
+    wish: $('#in-wish').value.trim(),
+    agree: $('#in-agree').checked
+  };
+}
+
+function validate(d) {
+  const bad = [];
+  if (!d.name) bad.push('#f-name');
+  const digits = d.contact.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 11) bad.push('#f-contact');
+  if (!d.gender.length || !d.age.length) bad.push('#f-who');
+  if (!d.mode) bad.push('#f-mode');
+  if (!d.source) bad.push('#f-source');
+  if (!d.agree) bad.push('#f-agree');
+  return bad;
+}
+
+async function send(course, d) {
+  const conf = FORMS[course.form];
+  const btn = $('#submitBtn');
+  btn.disabled = true;
+  btn.textContent = '보내는 중…';
+
+  const body = new URLSearchParams();
+  body.append(conf.entries.course, course.full);
+  body.append(conf.entries.name, d.name);
+  body.append(conf.entries.contact, d.contact);
+  body.append(conf.entries.who, [d.gender.join('·'), d.age.join('·')].filter(Boolean).join(' / '));
+  body.append(conf.entries.mode, d.mode);
+  body.append(conf.entries.source, d.source);
+  body.append(conf.entries.wish, d.wish);
+  body.append(conf.entries.agree, d.agree ? '확인함 (선입금·불참 시 환불 불가)' : '');
+
+  try {
+    await fetch(conf.action, { method: 'POST', mode: 'no-cors', body });
+  } catch (err) {
+    // 네트워크가 끊긴 경우 — 성공으로 처리하지 않는다
+    btn.disabled = false;
+    btn.textContent = '다시 보내기';
+    toast('전송에 실패했어요. 연결을 확인하고 한 번 더 눌러 주세요.');
+    return;
+  }
+  showDone(course, d);
+}
+
+function showDone(course, d) {
+  setStep(3);
+  $('#sheetTitle').textContent = '접수 완료';
+  panelBody.innerHTML = `
+    <div class="done">
+      <div class="mark">${ICON_CHECK}</div>
+      <h2>신청이 접수되었습니다!</h2>
+      <p>입금 계좌 및 상세 안내는 확인 후<br>문자 / DM으로 보내드릴게요.</p>
+      <div class="receipt">
+        <div><span>수업</span><span>${course.title}</span></div>
+        <div><span>일정</span><span>${course.chips.join(' · ')}</span></div>
+        <div><span>이름</span><span>${escapeHtml(d.name)}</span></div>
+        <div><span>연락처</span><span>${escapeHtml(d.contact)}</span></div>
+      </div>
+      <button class="again" id="againBtn">다른 반 신청하기</button>
+    </div>`;
+  panelBody.scrollTop = 0;
+  $('#sheetTitle').textContent = '접수 완료';
+  $('#againBtn').addEventListener('click', () => { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+renderCards();
+</script>
+</body>
+</html>
