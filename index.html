@@ -208,6 +208,29 @@
     box-shadow:0 4px 10px -4px rgba(217,119,87,.9), inset 0 1px 1px rgba(255,255,255,.5);
   }
 
+  /* 수업 교육 안내 — 반별 커리큘럼 카드 */
+  .curri{
+    position:relative;
+    background:linear-gradient(158deg, rgba(255,255,255,.88), rgba(255,255,255,.52));
+    border:1px solid rgba(255,255,255,.82);
+    border-radius:14px;
+    padding:12px 13px 13px;
+    box-shadow:var(--raise-xs), inset 0 1px 1px rgba(255,255,255,.9);
+  }
+  .curri + .curri{margin-top:10px;}
+  .curri-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:9px;}
+  .curri-head .badge{font-size:10px; padding:3px 8px; flex:none;}
+  .curri-name{font-size:13px; font-weight:800; letter-spacing:-0.03em; color:#182231; line-height:1.4; word-break:keep-all;}
+  .curri p{margin:0; font-size:12.5px; line-height:1.7; color:var(--ink-soft); word-break:keep-all;}
+  .curri p + p{margin-top:6px;}
+  .curri p b{display:block; font-size:10.5px; font-weight:800; color:var(--claude-ink); letter-spacing:0.02em; margin-bottom:2px;}
+  .curri .tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px;}
+  .curri .tags span{
+    font-size:11px; font-weight:700; color:var(--ink-mid); letter-spacing:-0.015em;
+    background:rgba(236,240,246,.66); border:1px solid rgba(255,255,255,.6);
+    border-radius:8px; padding:4px 8px; box-shadow:var(--inset-sm);
+  }
+
   /* ---------- section title ---------- */
   .sec-title{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:32px 3px 13px;}
   .sec-title h2{
@@ -651,6 +674,23 @@
           <span class="acct-v">하나은행 311-890635-30407</span>
         </div>
         <p style="margin-top:11px">수업료는 <b>선입금</b>으로 확정됩니다. 위 계좌로 입금하신 뒤 신청서를 보내 주시면 접수 확인 문자를 드려요.</p>
+      </div>
+    </details>
+
+    <details class="info">
+      <summary><span class="no">03</span><span class="lbl">수업 교육 안내</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
+        <div class="curri">
+          <div class="curri-head"><span class="badge type">기초반</span><span class="curri-name">AI 클래스 원데이</span></div>
+          <p><b>이런 분께</b>AI가 처음이거나, 프롬프트를 받아서 쓰는 단계인 분</p>
+          <p><b>수업을 마치면</b>중급반 수준까지 올라갈 수 있어요.</p>
+        </div>
+        <div class="curri">
+          <div class="curri-head"><span class="badge type int">중급반</span><span class="curri-name">AI 클래스 (에이전트 / 자동화) 4주 과정</span></div>
+          <p><b>이런 분께</b>프롬프트 설계, 이미지 작업, 카드뉴스, PPT를 만들 수 있는 분</p>
+          <p><b>배우는 것</b>AI 자동화로 SNS 업로드, 영상 편집, 댓글 달기, 예약 메일 보내기, 리뷰 작성, 환불까지 대신해 주는 시스템 만들기</p>
+          <div class="tags"><span>프롬프트 설계</span><span>영상 편집 자동화</span><span>자동화 시스템 구축</span></div>
+        </div>
       </div>
     </details>
   </div>
