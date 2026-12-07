@@ -355,7 +355,8 @@
 
   .panel-body{
     flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
+    /* -webkit-overflow-scrolling:touch 는 iOS에서 내용이 밀리거나 하단이 빈 채로 그려지는
+       버그를 만들기 때문에 쓰지 않는다(최신 iOS는 기본이 모멘텀 스크롤). */
     padding:18px 19px calc(44px + var(--safe-b));
   }
 
