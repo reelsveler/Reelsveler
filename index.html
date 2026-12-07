@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E8ECF2">
 <title>수업 반 고르기 · 릴스블러 AI 클래스</title>
-<meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반 4주 과정의 일정을 확인하고 바로 신청하세요.">
+<meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반(에이전트/자동화) 4주 과정의 일정을 확인하고 바로 신청하세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="수업 반 고르기 · 릴스블러 AI 클래스">
-<meta property="og:description" content="기초반 AI 클래스 원데이(12월 16·23·30일 수요일 중 선택)와 중급반 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
+<meta property="og:description" content="기초반 AI 클래스 원데이(12월 16·23·30일 수요일 중 선택)와 중급반 AI 클래스 (에이전트 / 자동화) 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -163,12 +163,13 @@
   .info .body p{margin:0 0 9px;}
   .info .body p:last-child{margin-bottom:0;}
   .fee-row{
-    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
     padding:10px 12px; border-radius:12px;
     background:rgba(232,236,242,.62);
     box-shadow:var(--inset-sm);
-    font-size:13px; color:var(--ink-soft);
+    font-size:13px; line-height:1.5; color:var(--ink-soft);
   }
+  .fee-row span:first-child{min-width:0; word-break:keep-all;}
   .fee-row + .fee-row{margin-top:7px;}
   .fee-row span:last-child{font-weight:800; color:var(--ink); white-space:nowrap; letter-spacing:-0.02em;}
 
@@ -643,7 +644,7 @@
       <summary><span class="no">02</span><span class="lbl">수업료 안내</span><span class="plus" aria-hidden="true"></span></summary>
       <div class="body">
         <div class="fee-row"><span>기초반 · AI 클래스 원데이</span><span>5만 원</span></div>
-        <div class="fee-row"><span>중급반 · AI 클래스 4주 과정</span><span>20만 원</span></div>
+        <div class="fee-row"><span>중급반 · AI 클래스 (에이전트 / 자동화) 4주&nbsp;과정</span><span>20만 원</span></div>
         <div class="acct">
           <span class="acct-k">입금 계좌</span>
           <button type="button" class="acct-copy" data-copy-acct="하나은행 311-890635-30407" aria-label="입금 계좌번호 복사">복사</button>
@@ -722,13 +723,13 @@ const COURSES = [
     typeClass: 'type int',
     status: '마감 임박',
     statusClass: 'state urgent',
-    title: 'AI 클래스 4주 과정',
+    title: 'AI 클래스 (에이전트 / 자동화) 4주 과정',
     place: '1월 매주 금요일 18:30~21:00 (4회) · 울산 중구생활문화센터',
     venue: '울산 중구생활문화센터',
     chips: ['1/8 (금)', '1/15 (금)', '1/22 (금)', '1/29 (금)'],
     capacity: '정원 6~8명',
     fee: '20만 원',
-    full: 'AI 클래스 4주 과정 (중급반 직장인) · 1월 매주 금요일 18:30~21:00 · 1/8, 1/15, 1/22, 1/29 · 울산 중구생활문화센터',
+    full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반 직장인) · 1월 매주 금요일 18:30~21:00 · 1/8, 1/15, 1/22, 1/29 · 울산 중구생활문화센터',
     open: true
   }
 ];
