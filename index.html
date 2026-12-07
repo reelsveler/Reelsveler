@@ -172,6 +172,41 @@
   .fee-row + .fee-row{margin-top:7px;}
   .fee-row span:last-child{font-weight:800; color:var(--ink); white-space:nowrap; letter-spacing:-0.02em;}
 
+  /* 입금 계좌 — 수업료 안내 안의 계좌 블록 */
+  .acct{
+    display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px;
+    margin-top:9px; padding:10px 12px 11px; border-radius:12px;
+    background:linear-gradient(158deg, rgba(255,250,247,.94), rgba(250,231,222,.66));
+    border:1px solid rgba(217,119,87,.28);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.92), 0 1px 2px rgba(190,95,65,.08);
+  }
+  .acct-k{
+    flex:none; font-size:10.5px; font-weight:800; letter-spacing:0.02em;
+    color:var(--claude-ink); background:rgba(255,255,255,.78);
+    border:1px solid rgba(217,119,87,.3); border-radius:6px;
+    padding:2.5px 6px; line-height:1.3;
+  }
+  .acct-copy{
+    flex:none; margin-left:auto; white-space:nowrap;
+    border:1px solid rgba(217,119,87,.36); background:rgba(255,255,255,.9);
+    color:var(--claude-ink); font-size:11px; font-weight:800; letter-spacing:-0.01em;
+    padding:5px 10px; border-radius:9px; line-height:1.2;
+    box-shadow:0 2px 5px -3px rgba(190,95,65,.55), inset 0 1px 1px rgba(255,255,255,.95);
+    transition:transform .12s ease, box-shadow .12s ease, background .16s ease, color .16s ease;
+  }
+  .acct-copy:active{transform:translateY(1px); box-shadow:inset 2px 2px 5px rgba(166,178,198,.34);}
+  .acct-v{
+    order:3; flex:1 0 100%;
+    font-size:14.5px; font-weight:800; letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums; color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .copy-acct.is-copied, .acct-copy.is-copied{
+    background:linear-gradient(150deg,#E8926D,var(--claude)); color:#fff;
+    border-color:rgba(255,255,255,.55);
+    box-shadow:0 4px 10px -4px rgba(217,119,87,.9), inset 0 1px 1px rgba(255,255,255,.5);
+  }
+
   /* ---------- section title ---------- */
   .sec-title{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:32px 3px 13px;}
   .sec-title h2{
@@ -376,9 +411,19 @@
   .summary .t{position:relative; display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;}
   .summary h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-0.035em; color:#182231;}
   .summary p{margin:0; font-size:13px; color:var(--ink-soft);}
-  .summary .line{position:relative; display:flex; gap:9px; font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.55;}
-  .summary .line span:first-child{color:var(--ink-faint); flex:none; width:38px; letter-spacing:0;}
+  .summary .line{position:relative; z-index:1; display:flex; gap:9px; font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.55;}
+  .summary .line span:first-child{color:var(--ink-faint); flex:none; width:56px; letter-spacing:0; white-space:nowrap;}
   .summary .line span:last-child{min-width:0;}
+  .summary .line.acct-line{margin-top:8px; padding-top:8px; border-top:1px dashed rgba(217,119,87,.28); align-items:center;}
+  .summary .line.acct-line span:nth-child(2){flex:1 1 auto; min-width:0; font-weight:800; color:var(--ink); letter-spacing:-0.01em; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .copy-acct{
+    flex:none; white-space:nowrap; border:1px solid rgba(217,119,87,.36); background:rgba(255,255,255,.92);
+    color:var(--claude-ink); font-size:10.5px; font-weight:800; letter-spacing:-0.01em;
+    padding:4px 8px; border-radius:8px; line-height:1.2;
+    box-shadow:0 2px 5px -3px rgba(190,95,65,.5), inset 0 1px 1px rgba(255,255,255,.95);
+    transition:transform .12s ease, box-shadow .12s ease, background .16s ease, color .16s ease;
+  }
+  .copy-acct:active{transform:translateY(1px); box-shadow:inset 2px 2px 5px rgba(166,178,198,.34);}
 
   /* ---------- form ---------- */
   .form{margin-top:24px;}
@@ -438,34 +483,42 @@
   .opts.stacked .opt-btn{justify-content:flex-start; text-align:left; line-height:1.5; padding:12px 15px; font-size:13px;}
   .opts.stacked .opt-btn.on{transform:translateY(-1px);}
 
+  /* 동의 체크 — 미체크 상태에서도 '누르는 박스'로 바로 읽히도록
+     또렷한 테두리 + 음각 바탕 + 은은한 회색 체크를 미리 깔아 둔다. */
   .agree{
     position:relative;
-    display:flex; gap:12px; align-items:flex-start;
-    background:linear-gradient(158deg, rgba(255,255,255,.86), rgba(255,255,255,.55));
-    border:1px solid rgba(255,255,255,.78);
+    display:flex; gap:13px; align-items:flex-start;
+    background:linear-gradient(158deg, rgba(255,255,255,.96), rgba(255,255,255,.66));
+    border:1px solid rgba(120,136,160,.28);
     border-radius:var(--r-md);
-    padding:15px 15px;
-    font-size:12.5px; color:var(--ink-soft); line-height:1.62; cursor:pointer;
-    box-shadow:var(--raise-xs), inset 0 1px 1px rgba(255,255,255,.9);
-    transition:box-shadow .18s ease, border-color .18s ease;
+    padding:16px 15px 16px 14px;
+    font-size:12.5px; color:var(--ink-soft); line-height:1.66; cursor:pointer;
+    box-shadow:var(--raise-sm), inset 0 1px 1px rgba(255,255,255,.9);
+    transition:box-shadow .18s ease, border-color .18s ease, background .18s ease;
   }
   .agree input{position:absolute; opacity:0; pointer-events:none;}
   .agree .box{
-    flex:none; width:22px; height:22px; margin-top:1px; border-radius:7px;
-    border:1px solid rgba(255,255,255,.9);
-    background:linear-gradient(150deg, rgba(255,255,255,.95), rgba(231,236,244,.85));
+    flex:none; width:25px; height:25px; margin-top:-1px; border-radius:7px;
+    border:2px solid #8A96A8;
+    background:#E9EEF4;
+    color:rgba(100,116,139,.42);
     display:grid; place-items:center;
-    box-shadow:var(--raise-xs), inset 0 1px 1px rgba(255,255,255,.9);
+    box-shadow:inset 2px 2px 5px rgba(120,136,160,.36), inset -2px -2px 5px rgba(255,255,255,.92), 0 1px 0 rgba(255,255,255,.85);
+    transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
   }
-  .agree .box svg{width:13px; height:13px; opacity:0; transform:scale(.55); transition:.16s ease;}
-  .agree.on{border-color:rgba(217,119,87,.34); background:linear-gradient(158deg, rgba(255,250,247,.92), rgba(250,229,219,.66));}
+  .agree .box svg{width:14px; height:14px; transform:scale(.9); transition:transform .16s ease;}
+  .agree:focus-visible{outline:none; border-color:rgba(217,119,87,.5); box-shadow:var(--raise-sm), 0 0 0 3px rgba(217,119,87,.2);}
+  .agree.on{border-color:rgba(217,119,87,.44); background:linear-gradient(158deg, rgba(255,250,247,.96), rgba(250,229,219,.7));}
   .agree.on .box{
-    background:linear-gradient(150deg, #E8926D, var(--claude) 70%, var(--claude-deep));
-    border-color:rgba(255,255,255,.5);
-    box-shadow:0 5px 12px -5px rgba(217,119,87,.9), inset 0 1px 1px rgba(255,255,255,.6);
+    border-color:#C9633F;
+    color:#FFFFFF;
+    background:linear-gradient(150deg, #E8926D, var(--claude) 66%, var(--claude-deep));
+    box-shadow:0 5px 12px -5px rgba(217,119,87,.9), inset 0 1px 1px rgba(255,255,255,.55);
   }
-  .agree.on .box svg{opacity:1; transform:scale(1);}
+  .agree.on .box svg{transform:scale(1);}
   .agree b{color:var(--ink-mid); font-weight:800;}
+  .field.invalid .agree{border-color:rgba(194,72,44,.44);}
+  .field.invalid .agree .box{border-color:rgba(194,72,44,.6);}
 
   .err{display:none; color:#C2482C; font-size:12px; margin-top:8px; font-weight:700;}
   .field.invalid .err{display:block;}
@@ -578,11 +631,10 @@
     <details class="info">
       <summary><span class="no">01</span><span class="lbl">준비물 안내</span><span class="plus" aria-hidden="true"></span></summary>
       <div class="body">
-        <p>실습 위주로 진행되니 <b>노트북(또는 태블릿)</b>과 충전기를 꼭 챙겨 주세요. 수업 중 사용할 계정 로그인이 미리 되어 있으면 훨씬 수월합니다.</p>
+        <p>실습 위주로 진행되니 <b>노트북(또는 태블릿)</b>과 충전기를 꼭 챙겨 주세요.</p>
         <ul>
           <li>노트북 또는 태블릿 + 충전기</li>
-          <li>스마트폰 (촬영·릴스 실습용)</li>
-          <li>메모할 필기도구, 편한 복장</li>
+          <li>메모할 필기도구</li>
         </ul>
       </div>
     </details>
@@ -592,7 +644,12 @@
       <div class="body">
         <div class="fee-row"><span>기초반 · AI 클래스 원데이</span><span>5만 원</span></div>
         <div class="fee-row"><span>중급반 · AI 클래스 4주 과정</span><span>20만 원</span></div>
-        <p style="margin-top:11px">수업료는 <b>선입금</b>으로 확정됩니다. 입금 계좌와 상세 안내는 신청서를 확인한 뒤 문자 또는 DM으로 따로 보내드려요.</p>
+        <div class="acct">
+          <span class="acct-k">입금 계좌</span>
+          <button type="button" class="acct-copy" data-copy-acct="하나은행 311-890635-30407" aria-label="입금 계좌번호 복사">복사</button>
+          <span class="acct-v">하나은행 311-890635-30407</span>
+        </div>
+        <p style="margin-top:11px">수업료는 <b>선입금</b>으로 확정됩니다. 위 계좌로 입금하신 뒤 신청서를 보내 주시면 접수 확인 문자를 드려요.</p>
       </div>
     </details>
   </div>
@@ -605,7 +662,7 @@
   <div class="cards" id="cards"></div>
 
   <p class="foot-note">
-    신청서를 보내면 <b>접수 확인 후 문자 또는 DM</b>으로 입금 계좌와 준비 사항을 안내드립니다.<br>
+    입금 계좌는 <b>하나은행 311-890635-30407</b> 입니다. 신청서를 보내면 <b>접수 확인 후</b> 준비 사항을 문자 또는 DM으로 안내드립니다.<br>
     문의는 인스타그램 <b>@reels_veler</b> DM으로 주세요.
   </p>
 </div>
@@ -713,6 +770,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
 const ICON_WHITE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+/* 체크 박스 기호 — 기본은 은은한 회색(currentColor), 체크하면 흰색 */
+const ICON_BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+const ACCOUNT = '하나은행 311-890635-30407';
 
 /* ---------- render list ---------- */
 function renderCards() {
@@ -747,6 +807,43 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
+
+/* ---------- 입금 계좌 복사 ---------- */
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed; top:-9999px; left:0; opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) { /* 무시 */ }
+  document.body.removeChild(ta);
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+  }
+  legacyCopy(text);
+  return Promise.resolve();
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-copy-acct]');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const text = btn.getAttribute('data-copy-acct');
+  copyText(text).then(() => {
+    toast('계좌번호를 복사했어요');
+    if (btn.dataset.busy) return;
+    btn.dataset.busy = '1';
+    btn.classList.add('is-copied');
+    btn.textContent = '복사됨';
+    setTimeout(() => {
+      btn.classList.remove('is-copied');
+      btn.textContent = '복사';
+      delete btn.dataset.busy;
+    }, 1500);
+  });
+});
 
 /* ---------- modal ---------- */
 const sheet = $('#sheet'), panelBody = $('#panelBody');
@@ -790,6 +887,10 @@ function openForm(id) {
       <div class="line"><span>일정</span><span>${course.chips.join(' · ')}${course.dateOptions ? ' 중 선택' : ''}</span></div>
       <div class="line"><span>장소</span><span>${course.venue || course.place.split('·').slice(-1)[0].trim()}</span></div>
       <div class="line"><span>수업료</span><span>${course.fee} (선입금) · ${course.capacity}</span></div>
+      <div class="line acct-line">
+        <span>입금 계좌</span><span>${ACCOUNT}</span>
+        <button type="button" class="copy-acct" data-copy-acct="${ACCOUNT}" aria-label="입금 계좌번호 복사">복사</button>
+      </div>
     </div>
 
     <form class="form" id="applyForm" novalidate>
@@ -851,7 +952,7 @@ function openForm(id) {
       <div class="field" id="f-agree">
         <label class="agree" for="in-agree">
           <input type="checkbox" id="in-agree" name="agree">
-          <span class="box">${ICON_WHITE}</span>
+          <span class="box">${ICON_BOX}</span>
           <span><b>수업료 선불 및 환불 규정을 확인했습니다.</b><br>수업료는 선입금으로 확정되며, 불참(노쇼) 시에는 환불되지 않는다는 점을 확인했습니다.</span>
         </label>
         <div class="err">확인 체크를 해 주세요.</div>
@@ -980,10 +1081,12 @@ function showDone(course, d) {
     <div class="done">
       <div class="mark">${ICON_CHECK}</div>
       <h2>신청이 접수되었습니다!</h2>
-      <p>입금 계좌 및 상세 안내는 확인 후<br>문자 / DM으로 보내드릴게요.</p>
+      <p>아래 계좌로 수업료를 입금해 주시면<br>확인 후 문자 / DM으로 안내드릴게요.</p>
       <div class="receipt">
         <div><span>수업</span><span>${course.title}</span></div>
         <div><span>일정</span><span>${course.dateOptions ? escapeHtml(d.date) : course.chips.join(' · ')}</span></div>
+        <div><span>입금 계좌</span><span>${ACCOUNT}</span></div>
+        <div><span>수업료</span><span>${course.fee}</span></div>
         <div><span>이름</span><span>${escapeHtml(d.name)}</span></div>
         <div><span>연락처</span><span>${escapeHtml(d.contact)}</span></div>
       </div>
