@@ -8,7 +8,7 @@
 <meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반 4주 과정의 일정을 확인하고 바로 신청하세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="수업 반 고르기 · 릴스블러 AI 클래스">
-<meta property="og:description" content="기초반 원데이(12/9·12/10)와 중급반 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
+<meta property="og:description" content="기초반 AI 클래스 원데이(12월 16·23·30일 수요일 중 선택)와 중급반 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -174,6 +174,8 @@
   .opt-btn input{position:absolute; opacity:0; pointer-events:none;}
   .opt-btn.on{border-color:var(--orange); background:var(--orange-tint); color:var(--orange-dark); font-weight:700;}
   .opt-btn.on::after{content:""; width:5px; height:5px; border-radius:50%; background:var(--orange);}
+  .opts.stacked{flex-direction:column; align-items:stretch;}
+  .opts.stacked .opt-btn{justify-content:flex-start; text-align:left; line-height:1.45; padding:12px 13px;}
   .agree{
     display:flex; gap:11px; align-items:flex-start;
     background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 15px;
@@ -300,33 +302,24 @@
    ===================================================================== */
 const COURSES = [
   {
-    id: 'basic-wed',
+    id: 'basic-oneday',
     form: 'basic',
     type: '기초반',
     typeClass: 'type',
     status: '모집중',
     statusClass: 'state',
-    title: 'AI 클래스 원데이 (수요일)',
-    place: '12월 9일(수) 10:00~12:30 · 울산 프루베 카페',
-    chips: ['12/9 (수) 10:00'],
+    title: 'AI 클래스 원데이',
+    place: '12월 매주 수요일 10:00~12:30 · 울산 프루베 카페',
+    venue: '울산 프루베 카페',
+    chips: ['12/16 (수)', '12/23 (수)', '12/30 (수)'],
+    dateOptions: [
+      '12월 16일(수) 10:00~12:30 · 울산 프루베 카페',
+      '12월 23일(수) 10:00~12:30 · 울산 프루베 카페',
+      '12월 30일(수) 10:00~12:30 · 울산 프루베 카페'
+    ],
     capacity: '정원 3~4명',
     fee: '5만 원',
-    full: 'AI 클래스 원데이 (수요일) · 12월 9일(수) 10:00~12:30 · 울산 프루베 카페',
-    open: true
-  },
-  {
-    id: 'basic-thu',
-    form: 'basic',
-    type: '기초반',
-    typeClass: 'type',
-    status: '모집중',
-    statusClass: 'state',
-    title: 'AI 클래스 원데이 (목요일)',
-    place: '12월 10일(목) 09:30~12:00 · 울산 블랙업 카페 옥동점',
-    chips: ['12/10 (목) 09:30'],
-    capacity: '정원 3~4명',
-    fee: '5만 원',
-    full: 'AI 클래스 원데이 (목요일) · 12월 10일(목) 09:30~12:00 · 울산 블랙업 카페 옥동점',
+    full: 'AI 클래스 원데이',
     open: true
   },
   {
@@ -338,6 +331,7 @@ const COURSES = [
     statusClass: 'state urgent',
     title: 'AI 클래스 4주 과정',
     place: '1월 매주 금요일 18:30~21:00 (4회) · 울산 중구생활문화센터',
+    venue: '울산 중구생활문화센터',
     chips: ['1/8 (금)', '1/15 (금)', '1/22 (금)', '1/29 (금)'],
     capacity: '정원 6~8명',
     fee: '20만 원',
@@ -454,12 +448,22 @@ function openForm(id) {
         <span class="badge ${course.typeClass}">${course.type}</span>
         <h3>${course.title}</h3>
       </div>
-      <div class="line"><span>일정</span><span>${course.chips.join(' · ')}</span></div>
-      <div class="line"><span>장소</span><span>${course.place.split('·').slice(-1)[0].trim()}</span></div>
+      <div class="line"><span>일정</span><span>${course.chips.join(' · ')}${course.dateOptions ? ' 중 선택' : ''}</span></div>
+      <div class="line"><span>장소</span><span>${course.venue || course.place.split('·').slice(-1)[0].trim()}</span></div>
       <div class="line"><span>수업료</span><span>${course.fee} (선입금) · ${course.capacity}</span></div>
     </div>
 
     <form class="form" id="applyForm" novalidate>
+      ${course.dateOptions ? `
+      <div class="field" id="f-date">
+        <div class="legend">희망 수업 날짜 <span class="req">필수</span></div>
+        <div class="hint">수강하실 날짜를 하나만 골라 주세요.</div>
+        <div class="opts stacked" data-group="date">
+          ${course.dateOptions.map(v => `<label class="opt-btn"><input type="radio" name="date" value="${v}">${v}</label>`).join('')}
+        </div>
+        <div class="err">희망 수업 날짜를 골라 주세요.</div>
+      </div>` : ''}
+
       <div class="field" id="f-name">
         <label for="in-name">이름 <span class="req">필수</span></label>
         <input type="text" id="in-name" name="name" placeholder="성함을 적어 주세요" autocomplete="name" enterkeyhint="next">
@@ -561,7 +565,7 @@ function bindForm(course) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const data = collect(form);
-    const bad = validate(data);
+    const bad = validate(data, course);
     if (bad.length) {
       bad.forEach(sel => $(sel).classList.add('invalid'));
       const first = $(bad[0]);
@@ -577,6 +581,7 @@ function collect(form) {
   const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value || '';
   const multi = n => Array.from(form.querySelectorAll(`[name="${n}"]:checked`)).map(x => x.value);
   return {
+    date: val('date'),
     name: $('#in-name').value.trim(),
     contact: $('#in-contact').value.trim(),
     gender: multi('gender'),
@@ -588,8 +593,9 @@ function collect(form) {
   };
 }
 
-function validate(d) {
+function validate(d, course) {
   const bad = [];
+  if (course && course.dateOptions && !d.date) bad.push('#f-date');
   if (!d.name) bad.push('#f-name');
   const digits = d.contact.replace(/\D/g, '');
   if (digits.length < 9 || digits.length > 11) bad.push('#f-contact');
@@ -607,7 +613,7 @@ async function send(course, d) {
   btn.textContent = '보내는 중…';
 
   const body = new URLSearchParams();
-  body.append(conf.entries.course, course.full);
+  body.append(conf.entries.course, course.dateOptions ? `${course.full} · ${d.date}` : course.full);
   body.append(conf.entries.name, d.name);
   body.append(conf.entries.contact, d.contact);
   body.append(conf.entries.who, [d.gender.join('·'), d.age.join('·')].filter(Boolean).join(' / '));
@@ -638,7 +644,7 @@ function showDone(course, d) {
       <p>입금 계좌 및 상세 안내는 확인 후<br>문자 / DM으로 보내드릴게요.</p>
       <div class="receipt">
         <div><span>수업</span><span>${course.title}</span></div>
-        <div><span>일정</span><span>${course.chips.join(' · ')}</span></div>
+        <div><span>일정</span><span>${course.dateOptions ? escapeHtml(d.date) : course.chips.join(' · ')}</span></div>
         <div><span>이름</span><span>${escapeHtml(d.name)}</span></div>
         <div><span>연락처</span><span>${escapeHtml(d.contact)}</span></div>
       </div>
