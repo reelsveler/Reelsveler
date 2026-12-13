@@ -8,7 +8,7 @@
 <meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반(에이전트/자동화) 4주 과정의 일정을 확인하고 바로 신청하세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="수업 반 고르기 · 릴스블러 AI 클래스">
-<meta property="og:description" content="기초반 AI 클래스 원데이(12월 16·23·30일 수요일 중 선택)와 중급반 AI 클래스 (에이전트 / 자동화) 4주 과정(1월 금요일) — 원하시는 반과 일정을 선택해 신청해 주세요.">
+<meta property="og:description" content="기초반 AI 클래스 원데이(12월 16·23·30일 수요일 중 선택)와 중급반 AI 클래스 (에이전트 / 자동화) 4주 과정(1월 목요일 오전반 · 금요일 저녁 직장인반) — 원하시는 반과 일정을 선택해 신청해 주세요.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -251,6 +251,7 @@
   }
   .badge.type{background:linear-gradient(155deg, rgba(240,168,140,.5), rgba(217,119,87,.24)); color:#A34E31;}
   .badge.type.int{background:linear-gradient(155deg, rgba(186,180,230,.5), rgba(160,153,214,.24)); color:#584A80;}
+  .badge.type.pro{background:linear-gradient(155deg, rgba(238,166,160,.5), rgba(198,86,80,.26)); color:#9E3A36;}
   .badge.state{background:linear-gradient(155deg, rgba(150,201,175,.5), rgba(110,167,141,.22)); color:#36664F;}
   .badge.state.urgent{
     background:linear-gradient(155deg, #E8926D, var(--claude) 65%, var(--claude-deep));
@@ -726,12 +727,28 @@ const COURSES = [
     open: true
   },
   {
+    id: 'inter-4w-thu',
+    form: 'intermediate',
+    type: '중급반',
+    typeClass: 'type int',
+    status: '모집중',
+    statusClass: 'state',
+    title: 'AI 클래스 (에이전트 / 자동화) 4주 과정',
+    place: '1월 매주 목요일 10:00~12:30 (4회) · 울산 중구생활문화센터',
+    venue: '울산 중구생활문화센터',
+    chips: ['1/7 (목)', '1/14 (목)', '1/21 (목)', '1/28 (목)'],
+    capacity: '정원 6~8명',
+    fee: '20만 원',
+    full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반) · 1월 매주 목요일 10:00~12:30 · 1/7, 1/14, 1/21, 1/28 · 울산 중구생활문화센터',
+    open: true
+  },
+  {
     id: 'inter-4w',
     form: 'intermediate',
     type: '중급반 직장인',
-    typeClass: 'type int',
-    status: '마감 임박',
-    statusClass: 'state urgent',
+    typeClass: 'type pro',
+    status: '',
+    statusClass: '',
     title: 'AI 클래스 (에이전트 / 자동화) 4주 과정',
     place: '1월 매주 금요일 18:30~21:00 (4회) · 울산 중구생활문화센터',
     venue: '울산 중구생활문화센터',
@@ -794,7 +811,7 @@ function renderCards() {
     card.innerHTML = `
       <div class="badges">
         <span class="badge ${c.typeClass}">${c.type}</span>
-        <span class="badge ${c.statusClass}">${c.status}</span>
+        ${c.status ? `<span class="badge ${c.statusClass}">${c.status}</span>` : ''}
       </div>
       <h3>${c.title}</h3>
       <p class="where">${c.place}</p>
