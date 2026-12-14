@@ -733,12 +733,13 @@ const COURSES = [
     status: '모집중',
     statusClass: 'state',
     title: 'AI 클래스 (에이전트 / 자동화) 4주 과정',
-    place: '1월 매주 목요일 10:00~12:30 (4회) · 울산 중구생활문화센터',
-    venue: '울산 중구생활문화센터',
+    place: '1월 매주 목요일 09:30~12:00 (4회) · BCD COFFEE (울산 중구 화진4길 91-2)',
+    venue: 'BCD COFFEE · 울산 중구 화진4길 91-2 복합문화공간 BCD',
+    time: '오전 9:30~12:00',
     chips: ['1/7 (목)', '1/14 (목)', '1/21 (목)', '1/28 (목)'],
     capacity: '정원 6~8명',
     fee: '20만 원',
-    full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반) · 1월 매주 목요일 10:00~12:30 · 1/7, 1/14, 1/21, 1/28 · 울산 중구생활문화센터',
+    full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반) · 1월 매주 목요일 09:30~12:00 · 1/7, 1/14, 1/21, 1/28 · BCD COFFEE (울산 중구 화진4길 91-2 복합문화공간 BCD)',
     open: true
   },
   {
@@ -913,6 +914,7 @@ function openForm(id) {
       </div>
       <div class="line"><span>일정</span><span>${course.chips.join(' · ')}${course.dateOptions ? ' 중 선택' : ''}</span></div>
       <div class="line"><span>장소</span><span>${course.venue || course.place.split('·').slice(-1)[0].trim()}</span></div>
+      ${course.time ? `<div class="line"><span>시간</span><span>${course.time}</span></div>` : ''}
       <div class="line"><span>수업료</span><span>${course.fee} (선입금) · ${course.capacity}</span></div>
       <div class="line acct-line">
         <span>입금 계좌</span><span class="acct-val">${ACCOUNT}<span class="holder">(예금주 ${HOLDER})</span></span>
