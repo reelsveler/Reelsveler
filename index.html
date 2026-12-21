@@ -8,7 +8,7 @@
 <meta name="description" content="릴스블러 AI 클래스 신청서 — 기초반 원데이와 중급반(에이전트/자동화) 4주 과정의 일정을 확인하고 바로 신청하세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="수업 반 고르기 · 릴스블러 AI 클래스">
-<meta property="og:description" content="기초반 AI 클래스 원데이(12월 23·30일 수요일 중 선택)와 중급반 AI 클래스 (에이전트 / 자동화) 4주 과정(1월 목요일 오전반 · 금요일 저녁 직장인반) — 원하시는 반과 일정을 선택해 신청해 주세요.">
+<meta property="og:description" content="기초반 AI 클래스 원데이(12월 23·30일 수요일), 중급반 직장인반(1월 금요일 저녁), 릴스 클래스·캡컷 클래스(주중 선택 10:00~12:30) — 원하시는 반과 일정을 선택해 신청해 주세요.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D97757'/%3E%3Cpath d='M20 44V20h9.5c5.8 0 9.5 3.4 9.5 8.4 0 4.4-2.9 7.4-7.2 8.1L40 44h-6.6l-7.2-7.2H26V44h-6zm6-12.3h3.2c2.3 0 3.8-1.3 3.8-3.3s-1.5-3.3-3.8-3.3H26v6.6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -252,6 +252,8 @@
   .badge.type{background:linear-gradient(155deg, rgba(240,168,140,.5), rgba(217,119,87,.24)); color:#A34E31;}
   .badge.type.int{background:linear-gradient(155deg, rgba(186,180,230,.5), rgba(160,153,214,.24)); color:#584A80;}
   .badge.type.pro{background:linear-gradient(155deg, rgba(238,166,160,.5), rgba(198,86,80,.26)); color:#9E3A36;}
+  .badge.type.reels{background:linear-gradient(155deg, rgba(150,186,226,.5), rgba(112,152,205,.24)); color:#33577F;}
+  .badge.type.capcut{background:linear-gradient(155deg, rgba(138,203,199,.5), rgba(94,166,166,.24)); color:#2A5E63;}
   .badge.state{background:linear-gradient(155deg, rgba(150,201,175,.5), rgba(110,167,141,.22)); color:#36664F;}
   .badge.state.urgent{
     background:linear-gradient(155deg, #E8926D, var(--claude) 65%, var(--claude-deep));
@@ -431,7 +433,7 @@
   .opt{color:var(--ink-faint); font-size:11px; font-weight:600;}
   .hint{font-size:11.5px; color:var(--ink-faint); margin:-4px 0 9px; letter-spacing:0;}
 
-  input[type=text],input[type=tel],textarea{
+  input[type=text],input[type=tel],input[type=date],textarea{
     width:100%;
     background:rgba(229,234,243,.78);
     border:1px solid rgba(255,255,255,.72);
@@ -442,10 +444,25 @@
     color:var(--ink);
     transition:box-shadow .18s ease, border-color .18s ease;
   }
-  input[type=text]:focus,input[type=tel]:focus,textarea:focus{
+  input[type=text]:focus,input[type=tel]:focus,input[type=date]:focus,textarea:focus{
     border-color:rgba(217,119,87,.5);
     box-shadow:var(--inset), 0 0 0 3px rgba(217,119,87,.16);
   }
+  input[type=date]{
+    display:block; min-height:50px;
+    -webkit-appearance:none; appearance:none;
+    text-align:left; font-variant-numeric:tabular-nums; letter-spacing:-0.01em;
+  }
+  input[type=date]::-webkit-date-and-time-value{text-align:left;}
+  .picked-date{
+    display:none; margin-top:9px; padding:10px 13px;
+    font-size:13px; font-weight:800; color:var(--claude-ink); letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(158deg, rgba(251,232,223,.92), rgba(244,205,189,.6));
+    border:1px solid rgba(217,119,87,.34); border-radius:var(--r-sm);
+    box-shadow:0 8px 16px -12px rgba(190,95,65,.9), inset 0 1px 1px rgba(255,255,255,.85);
+  }
+  .picked-date.show{display:block;}
   input::placeholder,textarea::placeholder{color:#8D99AD;}
   textarea{resize:vertical; min-height:94px; line-height:1.65;}
 
@@ -642,6 +659,8 @@
       <div class="body">
         <div class="fee-row"><span>기초반 · AI 클래스 원데이</span><span>5만 원</span></div>
         <div class="fee-row"><span>중급반 · AI 클래스 (에이전트 / 자동화) 4주&nbsp;과정</span><span>20만 원</span></div>
+        <div class="fee-row"><span>릴스 클래스 (주중 선택)</span><span>10만 원</span></div>
+        <div class="fee-row"><span>캡컷 클래스 (주중 선택)</span><span>15만 원</span></div>
         <p style="margin-top:11px">수업료는 <b>선입금</b>으로 확정됩니다. 반을 선택해 신청서를 열면 입금 계좌를 바로 확인하실 수 있어요.</p>
       </div>
     </details>
@@ -726,23 +745,6 @@ const COURSES = [
     open: true
   },
   {
-    id: 'inter-4w-thu',
-    form: 'intermediate',
-    type: '중급반',
-    typeClass: 'type int',
-    status: '모집중',
-    statusClass: 'state',
-    title: 'AI 클래스 (에이전트 / 자동화) 4주 과정',
-    place: '1월 매주 목요일 09:30~12:00 (4회) · 울산 BCD COFFEE',
-    venue: '울산 BCD COFFEE',
-    time: '오전 9:30~12:00',
-    chips: ['1/7 (목)', '1/14 (목)', '1/21 (목)', '1/28 (목)'],
-    capacity: '정원 6~8명',
-    fee: '20만 원',
-    full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반) · 1월 매주 목요일 09:30~12:00 · 1/7, 1/14, 1/21, 1/28 · 울산 BCD COFFEE',
-    open: true
-  },
-  {
     id: 'inter-4w',
     form: 'intermediate',
     type: '중급반 직장인',
@@ -756,6 +758,42 @@ const COURSES = [
     capacity: '정원 6~8명',
     fee: '20만 원',
     full: 'AI 클래스 (에이전트 / 자동화) 4주 과정 (중급반 직장인) · 1월 매주 금요일 18:30~21:00 · 1/8, 1/15, 1/22, 1/29 · 울산 중구생활문화센터',
+    open: true
+  },
+  {
+    id: 'reels-weekday',
+    form: 'basic',
+    type: '릴스',
+    typeClass: 'type reels',
+    status: '모집중',
+    statusClass: 'state',
+    title: '릴스 클래스',
+    place: '주중 선택 10:00~12:30',
+    venue: '',
+    time: '오전 10:00~12:30',
+    chips: ['주중 날짜 선택', '10:00~12:30'],
+    dateMode: 'weekday',
+    capacity: '정원 2~4명',
+    fee: '10만 원',
+    full: '릴스 클래스 (주중 선택) · 10:00~12:30',
+    open: true
+  },
+  {
+    id: 'capcut-weekday',
+    form: 'basic',
+    type: '캡컷',
+    typeClass: 'type capcut',
+    status: '모집중',
+    statusClass: 'state',
+    title: '캡컷 클래스',
+    place: '주중 선택 10:00~12:30',
+    venue: '',
+    time: '오전 10:00~12:30',
+    chips: ['주중 날짜 선택', '10:00~12:30'],
+    dateMode: 'weekday',
+    capacity: '정원 1~2명',
+    fee: '15만 원',
+    full: '캡컷 클래스 (주중 선택) · 10:00~12:30',
     open: true
   }
 ];
@@ -801,6 +839,14 @@ const ICON_WHITE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-wi
 const ICON_BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
 const ACCOUNT = '하나은행 311-890635-30407';
 const HOLDER = '김소은';
+
+/* ---------- 주중 날짜 도우미 ---------- */
+const WD_KO = ['일', '월', '화', '수', '목', '금', '토'];
+function parseISODate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function weekdayKo(s) { const dt = parseISODate(s); return `${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일(${WD_KO[dt.getDay()]})`; }
+function weekdayTime(course) { return (course.time || '').replace(/^오전\s*/, '') || '10:00~12:30'; }
+function todayKST() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+function isWeekend(s) { const day = parseISODate(s).getDay(); return day === 0 || day === 6; }
 
 /* ---------- render list ---------- */
 function renderCards() {
@@ -912,8 +958,8 @@ function openForm(id) {
         <span class="badge ${course.typeClass}">${course.type}</span>
         <h3>${course.title}</h3>
       </div>
-      <div class="line"><span>일정</span><span>${course.chips.join(' · ')}${course.dateOptions ? ' 중 선택' : ''}</span></div>
-      <div class="line"><span>장소</span><span>${course.venue || course.place.split('·').slice(-1)[0].trim()}</span></div>
+      <div class="line"><span>일정</span><span>${course.dateMode === 'weekday' ? '주중 날짜 선택 (월~금)' : course.chips.join(' · ') + (course.dateOptions ? ' 중 선택' : '')}</span></div>
+      ${course.venue ? `<div class="line"><span>장소</span><span>${course.venue}</span></div>` : ''}
       ${course.time ? `<div class="line"><span>시간</span><span>${course.time}</span></div>` : ''}
       <div class="line"><span>수업료</span><span>${course.fee} (선입금) · ${course.capacity}</span></div>
       <div class="line acct-line">
@@ -930,6 +976,14 @@ function openForm(id) {
         <div class="opts stacked" data-group="date">
           ${course.dateOptions.map(v => `<label class="opt-btn"><input type="radio" name="date" value="${v}">${v}</label>`).join('')}
         </div>
+        <div class="err">희망 수업 날짜를 골라 주세요.</div>
+      </div>` : ''}
+      ${course.dateMode === 'weekday' ? `
+      <div class="field" id="f-date">
+        <label class="legend" for="in-weekday-date">희망 수업 날짜 <span class="req">필수</span></label>
+        <div class="hint">월~금 주중 날짜만 선택할 수 있어요. (주말 제외)</div>
+        <input type="date" id="in-weekday-date" name="weekday" min="${todayKST()}">
+        <div class="picked-date" id="weekdayPicked" aria-live="polite"></div>
         <div class="err">희망 수업 날짜를 골라 주세요.</div>
       </div>` : ''}
 
@@ -1022,6 +1076,28 @@ function bindForm(course) {
     });
   });
 
+  // 주중 날짜 선택 — 주말이면 에러, 주중이면 요일 포함 확인 문구
+  const wd = $('#in-weekday-date');
+  if (wd) {
+    const fd = $('#f-date'), picked = $('#weekdayPicked'), err = fd.querySelector('.err');
+    const syncWeekday = () => {
+      const v = wd.value;
+      if (!v) { picked.classList.remove('show'); picked.textContent = ''; return; }
+      if (isWeekend(v)) {
+        picked.classList.remove('show'); picked.textContent = '';
+        err.textContent = '주말은 선택할 수 없어요. 월~금 중 하루를 골라 주세요.';
+        fd.classList.add('invalid');
+        return;
+      }
+      fd.classList.remove('invalid');
+      err.textContent = '희망 수업 날짜를 골라 주세요.';
+      picked.textContent = `${weekdayKo(v)} · ${weekdayTime(course)}`;
+      picked.classList.add('show');
+    };
+    wd.addEventListener('input', syncWeekday);
+    wd.addEventListener('change', syncWeekday);
+  }
+
   // 연락처 자동 하이픈
   const contact = $('#in-contact');
   contact.addEventListener('input', () => {
@@ -1051,6 +1127,7 @@ function collect(form) {
   const multi = n => Array.from(form.querySelectorAll(`[name="${n}"]:checked`)).map(x => x.value);
   return {
     date: val('date'),
+    weekday: ($('#in-weekday-date') || {}).value || '',
     name: $('#in-name').value.trim(),
     contact: $('#in-contact').value.trim(),
     gender: multi('gender'),
@@ -1065,6 +1142,16 @@ function collect(form) {
 function validate(d, course) {
   const bad = [];
   if (course && course.dateOptions && !d.date) bad.push('#f-date');
+  if (course && course.dateMode === 'weekday') {
+    const err = $('#f-date .err');
+    if (!d.weekday) {
+      if (err) err.textContent = '희망 수업 날짜를 골라 주세요.';
+      bad.push('#f-date');
+    } else if (isWeekend(d.weekday)) {
+      if (err) err.textContent = '주말은 선택할 수 없어요. 월~금 중 하루를 골라 주세요.';
+      bad.push('#f-date');
+    }
+  }
   if (!d.name) bad.push('#f-name');
   const digits = d.contact.replace(/\D/g, '');
   if (digits.length < 9 || digits.length > 11) bad.push('#f-contact');
@@ -1082,7 +1169,11 @@ async function send(course, d) {
   btn.textContent = '보내는 중…';
 
   const body = new URLSearchParams();
-  body.append(conf.entries.course, course.dateOptions ? `${course.full} · ${d.date}` : course.full);
+  if (course.dateMode === 'weekday') {
+    body.append(conf.entries.course, `${course.full} · ${weekdayKo(d.weekday)}`);
+  } else {
+    body.append(conf.entries.course, course.dateOptions ? `${course.full} · ${d.date}` : course.full);
+  }
   body.append(conf.entries.name, d.name);
   body.append(conf.entries.contact, d.contact);
   body.append(conf.entries.who, [d.gender.join('·'), d.age.join('·')].filter(Boolean).join(' / '));
@@ -1113,7 +1204,7 @@ function showDone(course, d) {
       <p>아래 계좌로 수업료를 입금해 주시면<br>확인 후 문자로 안내드릴게요.</p>
       <div class="receipt">
         <div><span>수업</span><span>${course.title}</span></div>
-        <div><span>일정</span><span>${course.dateOptions ? escapeHtml(d.date) : course.chips.join(' · ')}</span></div>
+        <div><span>일정</span><span>${course.dateOptions ? escapeHtml(d.date) : course.dateMode === 'weekday' ? escapeHtml(weekdayKo(d.weekday) + ' · ' + weekdayTime(course)) : course.chips.join(' · ')}</span></div>
         <div><span>입금 계좌</span><span>${ACCOUNT}<em class="rcpt-holder">예금주 ${HOLDER}</em></span></div>
         <div><span>수업료</span><span>${course.fee}</span></div>
         <div><span>이름</span><span>${escapeHtml(d.name)}</span></div>
