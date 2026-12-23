@@ -721,7 +721,7 @@
 <script>
 /* =====================================================================
    수업 데이터 — 여기만 고치면 목록이 바뀝니다.
-   form: 'basic' | 'intermediate'  (아래 FORMS 의 키)
+   form: 'basic' | 'intermediate' | 'interThu'  (아래 FORMS 의 키)
    ===================================================================== */
 const COURSES = [
   {
@@ -747,7 +747,7 @@ const COURSES = [
   },
   {
     id: 'inter-4w-thu',
-    form: 'intermediate',
+    form: 'interThu',
     type: '중급반',
     typeClass: 'type int',
     status: '모집중',
@@ -844,6 +844,19 @@ const FORMS = {
       source:  'entry.1777504267',
       wish:    'entry.288300166',
       agree:   'entry.686657384'
+    }
+  },
+  interThu: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSf4REfA2ztm0P1qKBzTvJMbadR8GzB00ym-mFvE6J9egc2a2A/formResponse',
+    entries: {
+      course:  'entry.466400961',
+      name:    'entry.1893543939',
+      contact: 'entry.2063843224',
+      who:     'entry.1120582592',
+      mode:    'entry.315086347',
+      source:  'entry.1307805548',
+      wish:    'entry.1868433635',
+      agree:   'entry.1796444508'
     }
   }
 };
