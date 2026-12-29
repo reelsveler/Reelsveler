@@ -721,7 +721,7 @@
 <script>
 /* =====================================================================
    수업 데이터 — 여기만 고치면 목록이 바뀝니다.
-   form: 'basic' | 'intermediate' | 'interThu'  (아래 FORMS 의 키)
+   form: 'basic' | 'intermediate' | 'interThu' | 'reels' | 'capcut'  (아래 FORMS 의 키)
    ===================================================================== */
 const COURSES = [
   {
@@ -779,7 +779,7 @@ const COURSES = [
   },
   {
     id: 'reels-weekday',
-    form: 'basic',
+    form: 'reels',
     type: '릴스',
     typeClass: 'type reels',
     status: '',
@@ -797,7 +797,7 @@ const COURSES = [
   },
   {
     id: 'capcut-weekday',
-    form: 'basic',
+    form: 'capcut',
     type: '캡컷',
     typeClass: 'type capcut',
     status: '',
@@ -856,6 +856,32 @@ const FORMS = {
       source:  'entry.1307805548',
       wish:    'entry.1868433635',
       agree:   'entry.1796444508'
+    }
+  },
+  reels: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLScCOBVQ-1hLL9P1NCuJ7LUQzqZ8hoQgdlLBQBOX_MM8cGaMYQ/formResponse',
+    entries: {
+      course:  'entry.183684830',
+      name:    'entry.1602182549',
+      contact: 'entry.1927778676',
+      who:     'entry.2042097410',
+      mode:    'entry.347504335',
+      source:  'entry.785771479',
+      wish:    'entry.1424983772',
+      agree:   'entry.1297186591'
+    }
+  },
+  capcut: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSfPonCfOk9ZXQy2APz7Ml6Euij_8LT_pAWsESdKpOHAlWvLzQ/formResponse',
+    entries: {
+      course:  'entry.1450213309',
+      name:    'entry.2117594294',
+      contact: 'entry.445133875',
+      who:     'entry.1032237985',
+      mode:    'entry.1248158676',
+      source:  'entry.462944920',
+      wish:    'entry.1311641295',
+      agree:   'entry.1272327514'
     }
   }
 };
