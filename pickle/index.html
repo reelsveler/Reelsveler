@@ -220,7 +220,75 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.1
  .steps{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
  .btn,.chip,.copy,.feat,.prompt{transform:none!important}}
-</style></head><body><div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><main class="wrap">
+
+/* 모션: 과하지 않게 — 천천히 떠오르고, 배경은 아주 느리게 흐르고, 캐릭터만 살짝 둥실 */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.brand-row{animation:riseIn .55s var(--ease) backwards}
+.hero h1{animation:riseIn .7s var(--ease) backwards}
+.lead{animation:riseIn .85s var(--ease) backwards}
+.invite{animation:riseIn .95s var(--ease) backwards}
+h1 .g{background-size:220% 100%;animation:gradShift 10s ease-in-out infinite alternate}
+@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* 배경 유리 원판·빛 웅덩이의 느린 흐름 */
+@keyframes driftA{from{transform:translate(0,0)}to{transform:translate(18px,14px)}}
+@keyframes driftB{from{transform:translate(0,0)}to{transform:translate(-16px,20px)}}
+@keyframes driftC{from{transform:translate(0,0)}to{transform:translate(34px,-18px)}}
+.aura i:nth-child(1){animation:driftA 26s ease-in-out infinite alternate}
+.aura i:nth-child(2){animation:driftB 30s ease-in-out infinite alternate}
+.aura i:nth-child(3){animation:driftB 34s ease-in-out infinite alternate}
+.aura i:nth-child(4){animation:driftA 28s ease-in-out infinite alternate}
+.aura i:nth-child(5){animation:driftA 32s ease-in-out infinite alternate}
+.aura i:nth-child(6){animation:driftB 27s ease-in-out infinite alternate}
+.aura i:nth-child(7){animation:driftC 36s ease-in-out infinite alternate}
+.aura i:nth-child(8){animation:driftC 40s ease-in-out infinite alternate-reverse}
+.aura i:nth-child(9){animation:driftC 38s ease-in-out infinite alternate}
+/* 피클 캐릭터 둥실 */
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.invite-char{animation:floaty 5.5s ease-in-out infinite alternate}
+.sec-char{animation:floaty 6s ease-in-out infinite alternate}
+.notes-head img{animation:floaty 6.5s ease-in-out .8s infinite alternate}
+.foot-char{animation:floaty 5s ease-in-out .4s infinite alternate}
+.empty img{animation:floaty 5.5s ease-in-out infinite alternate}
+/* 아이콘 모션 공통 규격: 모든 아이콘 똑같이 — 6초 주기로 은은하게 빛나고, 광택이 한 번 스침.
+   움직임은 최소로(1px), 빛만 부드럽게 차오르고 빠짐. */
+@keyframes iconGlow{
+ 0%,100%{transform:translateY(0);box-shadow:var(--shadow-sm),0 0 0 rgba(147,224,60,0)}
+ 50%{transform:translateY(-1px);box-shadow:var(--shadow-sm),0 0 18px rgba(147,224,60,.38),0 0 34px rgba(147,224,60,.16)}}
+@keyframes iconShine{
+ 0%,100%{filter:brightness(1) saturate(1) drop-shadow(0 0 0 rgba(147,224,60,0))}
+ 50%{filter:brightness(1.07) saturate(1.05) drop-shadow(0 0 6px rgba(147,224,60,.45))}}
+@keyframes iconSheen{0%,58%{transform:translateX(-160%) skewX(-18deg);opacity:0}
+ 72%{opacity:1}88%,100%{transform:translateX(280%) skewX(-18deg);opacity:0}}
+.logo-tile{position:relative;overflow:hidden;animation:iconGlow 6s ease-in-out infinite;will-change:transform,box-shadow}
+.logo-tile img{animation:iconShine 6s ease-in-out infinite;will-change:filter}
+.logo-tile::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;pointer-events:none;border-radius:inherit;
+background:linear-gradient(105deg,transparent,rgba(255,255,255,.42),transparent);
+transform:translateX(-160%) skewX(-18deg);animation:iconSheen 6s ease-in-out infinite}
+/* 스크롤 등장: 기본은 보이는 상태, 들어오기 직전에 떠오르는 모션만 재생 */
+html.motion .rv.in{animation:riseIn .8s var(--ease) backwards}
+/* 읽은 만큼 차오르는 얇은 바 */
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:30;transform:scaleX(0);transform-origin:0 50%;
+background:linear-gradient(90deg,#93e03c,#5cb316 55%,#3c7d0c);border-radius:0 3px 3px 0;pointer-events:none}
+/* 가입 버튼 광택 스침 */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+transform:translateX(-170%) skewX(-18deg);animation:sheen 6.5s ease-in-out infinite}
+@keyframes sheen{0%,58%{transform:translateX(-170%) skewX(-18deg)}88%,100%{transform:translateX(330%) skewX(-18deg)}}
+/* 복사 완료·선택 칩의 부드러운 반응 */
+@keyframes softPop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.copy.done{animation:softPop .5s var(--ease)}
+.chip.on{animation:softPop .45s var(--ease)}
+/* 토스트와 호버 타이밍 다듬기 */
+.toast{transform:translate(-50%,26px) scale(.96);transition:transform .5s var(--ease),opacity .35s ease;pointer-events:none}
+.toast.show{transform:translate(-50%,0) scale(1)}
+@media (hover:hover){
+ .feat,.prompt{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+ .step{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+ .step:hover{transform:translateY(-2px)}
+ .btn,.chip,.copy{transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease)}}
+</style></head><body><div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="progress" id="progress" aria-hidden="true"></div><main class="wrap">
 <header class="hero">
 <div class="hero-copy">
 <div class="brand-row"><span class="logo-tile"><img src="data:image/png;base64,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" alt="피클 로고"></span>
@@ -602,6 +670,7 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.1
 </main><div class="toast" id="toast">복사했어요. 피클에 붙여 넣어 주세요</div>
 <script>
 var toast=document.getElementById('toast'),timer;
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches,revealIO=null;
 document.addEventListener('click',function(ev){
  var b=ev.target.closest('[data-copy]');if(!b)return;
  var text=b.getAttribute('data-copy');
@@ -614,19 +683,44 @@ document.addEventListener('click',function(ev){
   document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
 });
 var filter='all',q=document.getElementById('q');
-function apply(){
- var term=q.value.trim().toLowerCase(),shown=0;
+function apply(animate){
+ var term=q.value.trim().toLowerCase(),shown=0,shownCards=[];
  document.querySelectorAll('.cat').forEach(function(sec){
   var catOk=filter==='all'||sec.getAttribute('data-cat')===filter,any=false;
   sec.querySelectorAll('.prompt').forEach(function(p){
    var ok=catOk&&(!term||p.getAttribute('data-text').indexOf(term)>-1);
-   p.style.display=ok?'':'none';if(ok){any=true;shown++;}});
+   p.style.display=ok?'':'none';if(ok){any=true;shown++;shownCards.push(p);}});
   sec.style.display=any?'':'none';});
  document.getElementById('empty').style.display=shown?'none':'block';
  document.getElementById('count').textContent=shown+'개 문장이 보여요';
+ if(animate&&!reducedMotion){shownCards.forEach(function(p,i){
+  p.classList.remove('rv','in');p.style.animationDelay='';
+  if(revealIO)revealIO.unobserve(p);
+  p.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+   {duration:520,delay:Math.min(i,15)*30,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});});}
 }
 document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
- c.classList.add('on');filter=c.getAttribute('data-filter');apply();});});
-q.addEventListener('input',apply);apply();
+ c.classList.add('on');filter=c.getAttribute('data-filter');apply(true);});});
+q.addEventListener('input',function(){apply();});apply();
+// 모션: 스크롤하면 카드가 천천히 떠오르고, 위쪽 바가 읽은 만큼 차올라요
+if(!reducedMotion&&'IntersectionObserver' in window){
+ document.documentElement.classList.add('motion');
+ revealIO=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target);}});},
+  {rootMargin:'0px 0px 12% 0px',threshold:0});
+ document.querySelectorAll('.step,.safe,.sec-title,.sec-sub,.feat,.cat-head,.prompt,.notes,footer').forEach(function(el){
+  el.classList.add('rv');revealIO.observe(el);});
+ document.querySelectorAll('.steps,.feat-grid,.grid').forEach(function(g){
+  Array.prototype.forEach.call(g.children,function(c,i){c.style.animationDelay=((i%3)*80)+'ms';});});
+ document.addEventListener('animationend',function(ev){
+  var t=ev.target;
+  if(ev.animationName==='riseIn'&&t.classList&&t.classList.contains('rv')){
+   t.classList.remove('rv','in');t.style.animationDelay='';}});
+}
+var bar=document.getElementById('progress'),barTick=false;
+function updBar(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ bar.style.transform='scaleX('+(max>0?Math.min(1,(h.scrollTop||document.body.scrollTop)/max):0)+')';barTick=false;}
+window.addEventListener('scroll',function(){if(!barTick){barTick=true;requestAnimationFrame(updBar);}},{passive:true});
+window.addEventListener('resize',updBar);updBar();
 </script></body></html>
