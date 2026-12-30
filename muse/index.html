@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion")}</script>
 <link rel="icon" href="data:," />
 <title>릴스블러 Muse 활용법 모음</title>
 <meta name="description" content="릴스블러 Muse 활용법 100가지. 클로드·챗GPT에서는 안 되고 뮤즈에서만 되는 활용법만 모았어요. 다운로드와 초대 코드 넣는 법까지 한 페이지에 담았어요." />
@@ -148,13 +149,20 @@
     filter:drop-shadow(0 20px 26px rgba(43,102,196,.28))}
   /* 레퍼런스의 유리 아이콘 타일 */
   .hero .m-tile{position:absolute;left:1%;bottom:7%;width:34%;aspect-ratio:1/1;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;
     background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.4) 55%,rgba(196,220,255,.42));
     border:1px solid rgba(255,255,255,.95);border-radius:30%;
     box-shadow:inset 0 1px 0 #ffffff,inset 0 -3px 8px rgba(110,170,255,.32),
       0 18px 38px rgba(43,102,196,.26),0 4px 10px rgba(43,102,196,.16);
     backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4)}
-  .hero .m-tile .m-mark{display:block;width:78%;height:auto;
+  /* 아이콘 뒤 은은한 빛과, 유리 위를 천천히 지나는 광택 */
+  .hero .m-tile::before{content:"";position:absolute;inset:8%;z-index:0;border-radius:50%;
+    pointer-events:none;opacity:.42;
+    background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.95),rgba(150,200,255,.34) 52%,transparent 72%)}
+  .hero .m-tile::after{content:"";position:absolute;inset:-12% -30%;z-index:2;pointer-events:none;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.34) 50%,transparent 62%);
+    transform:translateX(-135%)}
+  .hero .m-tile .m-mark{position:relative;z-index:1;display:block;width:78%;height:auto;
     filter:drop-shadow(0 8px 14px rgba(0,80,220,.35))}
   @media (max-width:760px){
     .hero .wrap{grid-template-columns:1fr;padding-top:30px}
@@ -353,8 +361,91 @@
     outline:3px solid rgba(0,102,255,.45);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    *{transition:none!important}
+    *{transition:none!important;animation:none!important}
     .hero .quick a,.dl-btn,.code-box button,.chip,.copy,.rules-copy,.foot-box button,.card{transform:none!important}
+    .rv{opacity:1!important;transform:none!important}
+  }
+
+  /* 모션: 과하지 않게 — 히어로 등장, 캐릭터·유리 원판의 느린 표류,
+     스크롤 등장, 코드 바를 지나는 광택만 넣음 */
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes riseSoft{from{opacity:.38;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes visualIn{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+    @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+    /* 모든 아이콘 공통 모션: 같은 주기·같은 세기로 은은하게 빛나기만 함.
+       뮤즈 타일·체크 원·단계 숫자·묶음 숫자·점·검색 아이콘이 전부 이 하나를 씀 */
+    @keyframes iconGlow{
+      0%,100%{filter:brightness(1) drop-shadow(0 0 0 rgba(37,166,255,0))}
+      50%{filter:brightness(1.07) drop-shadow(0 0 7px rgba(37,166,255,.38))}}
+    @keyframes iconHalo{
+      0%,100%{opacity:.34;transform:scale(.96)}
+      50%{opacity:.56;transform:scale(1.04)}}
+    @keyframes iconSheen{
+      0%,58%{transform:translateX(-135%)}
+      82%,100%{transform:translateX(135%)}}
+    @keyframes driftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(26px,18px,0)}}
+    @keyframes driftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-22px,26px,0)}}
+    @keyframes driftC{from{transform:translate3d(0,0,0)}to{transform:translate3d(18px,-20px,0)}}
+    @keyframes sheen{0%{transform:translateX(-130%)}24%,100%{transform:translateX(130%)}}
+    @keyframes donePop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+    @keyframes cardIn{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes glowPulse{from{opacity:.35}to{opacity:.65}}
+
+    .hero .topline{animation:riseIn .85s cubic-bezier(.22,.61,.21,1) both}
+    .hero h1{animation:riseIn .9s cubic-bezier(.22,.61,.21,1) .08s both}
+    .hero p.lead{animation:riseIn .9s cubic-bezier(.22,.61,.21,1) .16s both}
+    .hero .check{animation:riseIn .75s cubic-bezier(.22,.61,.21,1) both}
+    .hero .check:nth-child(1){animation-delay:.26s}
+    .hero .check:nth-child(2){animation-delay:.34s}
+    .hero .check:nth-child(3){animation-delay:.42s}
+    .hero .check:nth-child(4){animation-delay:.5s}
+    .hero .quick{animation:riseSoft .8s cubic-bezier(.22,.61,.21,1) .3s both}
+    .hero .visual{animation:visualIn 1.1s cubic-bezier(.22,.61,.21,1) .14s both}
+    .hero .mascot{animation:floaty 7s ease-in-out 1.4s infinite alternate}
+    /* 아이콘 모션 일관성: 전부 같은 5.6초 주기, 같은 위상, 같은 빛 세기 */
+    .hero .m-tile,.check i,.steps .num,.howto .num,.rules .num,
+    .group-head .gnum,.brandline .dot,.hero .topline .dot,.search svg{
+      animation:iconGlow 5.6s ease-in-out infinite}
+    .hero .m-tile::before{animation:iconHalo 5.6s ease-in-out infinite}
+    .hero .m-tile::after{animation:iconSheen 5.6s ease-in-out infinite}
+    .aura i:nth-child(1){animation:driftA 26s ease-in-out infinite alternate}
+    .aura i:nth-child(2){animation:driftB 30s ease-in-out infinite alternate}
+    .aura i:nth-child(3){animation:driftC 34s ease-in-out infinite alternate}
+    .aura i:nth-child(4){animation:driftA 32s ease-in-out infinite alternate-reverse}
+    .aura i:nth-child(5){animation:driftB 36s ease-in-out infinite alternate-reverse}
+    .aura i:nth-child(6){animation:driftC 28s ease-in-out infinite alternate-reverse}
+    .card.pop{animation:cardIn .5s cubic-bezier(.22,.61,.21,1) both;animation-delay:var(--pd,0ms)}
+    .code-box button.done,.rules-copy.done,.foot-box button.done,.copy.done{animation:donePop .38s ease}
+    .code-bar::after{animation:sheen 6.5s ease-in-out 1.2s infinite}
+    .foot-box::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(420px 240px at 12% -10%,rgba(255,255,255,.5),transparent 65%);
+      animation:glowPulse 9s ease-in-out infinite alternate}
+  }
+  /* 스크롤 등장: JS가 .in을 붙이고, 끝나면 클래스를 떼어 호버 전환과 겹치지 않게 함 */
+  html.motion .rv{opacity:.38;transform:translateY(14px)}
+  html.motion .rv.rv-sm{transform:translateY(8px)}
+  html.motion .rv.in{opacity:1;transform:none;
+    transition:opacity .75s cubic-bezier(.22,.61,.21,1),transform .75s cubic-bezier(.22,.61,.21,1);
+    transition-delay:var(--d,0ms)}
+  html.motion .group-head.rv .gnum{transform:scale(.72);opacity:.35}
+  html.motion .group-head.rv.in .gnum{transform:scale(1);opacity:1;
+    transition:transform .65s cubic-bezier(.22,.61,.21,1),opacity .65s ease;
+    transition-delay:var(--d,0ms)}
+  /* 코드 바를 천천히 지나는 광택 */
+  .code-bar{position:relative;overflow:hidden}
+  .code-bar::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.26) 50%,transparent 68%);
+    transform:translateX(-130%)}
+  /* 광택 버튼: 호버할 때만 빛이 한 번 지나감 */
+  .hero .quick a.primary,.dl-btn,.code-box button,.rules-copy{position:relative;overflow:hidden}
+  .hero .quick a.primary::after,.dl-btn::after,.code-box button::after,.rules-copy::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.22) 50%,transparent 68%);
+    transform:translateX(-130%);transition:transform .65s ease}
+  @media (hover:hover){
+    .hero .quick a.primary:hover::after,.dl-btn:hover::after,
+    .code-box button:hover::after,.rules-copy:hover::after{transform:translateX(130%)}
   }
 </style>
 </head>
@@ -384,24 +475,24 @@
 <main class="wrap">
 
   <section id="start">
-    <p class="brandline"><span class="dot"></span>릴스블러 · 01 시작하기</p>
-    <h2>먼저, <span class="blue">다운로드와 초대 코드</span></h2>
-    <p class="section-lead">아직 뮤즈가 없다면 여기서 시작하세요. 다운로드해서 가입하고, <b>48시간 안에 초대 코드를 입력하면 각 10억 토큰</b>을 받아요. 순서는 아래 그대로예요.</p>
+    <p class="brandline rv"><span class="dot"></span>릴스블러 · 01 시작하기</p>
+    <h2 class="rv" style="--d:60ms">먼저, <span class="blue">다운로드와 초대 코드</span></h2>
+    <p class="section-lead rv" style="--d:120ms">아직 뮤즈가 없다면 여기서 시작하세요. 다운로드해서 가입하고, <b>48시간 안에 초대 코드를 입력하면 각 10억 토큰</b>을 받아요. 순서는 아래 그대로예요.</p>
     <div class="start-grid">
-      <div class="start-panel">
+      <div class="start-panel rv">
         <h3>초대 코드 넣는 법</h3>
         <p class="sub">순서대로 하면 1분이면 끝나요.</p>
         <ol class="steps">
-          <li><span class="num">1</span><div><b>다운로드 사이트에서 Muse 받기</b><span>iPhone · Android · Mac용이 있어요. 설치 없이 웹에서도 바로 쓸 수 있어요.</span></div></li>
-          <li><span class="num">2</span><div><b>가입하고 바로 설정 열기</b><span>초대 코드는 가입 후 48시간 안에만 입력할 수 있어요. 늦으면 받을 수 없어요.</span></div></li>
-          <li><span class="num">3</span><div><b>설정 → 초대 코드 입력</b><span>선물 아이콘 옆에 있어요. “추천 코드 사용”으로 보일 수도 있어요.</span></div></li>
-          <li><span class="num">4</span><div><b>릴스블러 초대 코드 입력하기</b><span>아래 코드를 그대로 넣으면 각 10억 토큰이 들어와요.</span></div></li>
+          <li class="rv rv-sm" style="--d:0ms"><span class="num">1</span><div><b>다운로드 사이트에서 Muse 받기</b><span>iPhone · Android · Mac용이 있어요. 설치 없이 웹에서도 바로 쓸 수 있어요.</span></div></li>
+          <li class="rv rv-sm" style="--d:70ms"><span class="num">2</span><div><b>가입하고 바로 설정 열기</b><span>초대 코드는 가입 후 48시간 안에만 입력할 수 있어요. 늦으면 받을 수 없어요.</span></div></li>
+          <li class="rv rv-sm" style="--d:140ms"><span class="num">3</span><div><b>설정 → 초대 코드 입력</b><span>선물 아이콘 옆에 있어요. “추천 코드 사용”으로 보일 수도 있어요.</span></div></li>
+          <li class="rv rv-sm" style="--d:210ms"><span class="num">4</span><div><b>릴스블러 초대 코드 입력하기</b><span>아래 코드를 그대로 넣으면 각 10억 토큰이 들어와요.</span></div></li>
         </ol>
         <a class="dl-btn" href="https://ai.meta.com/muse/download/" target="_blank" rel="noopener">Muse 다운로드 사이트</a>
         <br><a class="web-link" href="https://muse.ai/join" target="_blank" rel="noopener">설치 없이 웹에서 바로 쓰기 →</a>
         <small class="dl-note">스토어에서 받을 땐 개발자가 Meta Platforms, Inc.인지 꼭 확인하세요. 이름만 같은 앱이 많아요. · 릴스블러</small>
       </div>
-      <div class="start-panel code-box">
+      <div class="start-panel code-box rv" style="--d:90ms">
         <h3>릴스블러 초대 코드</h3>
         <p class="sub">복사해서 설정 화면에 붙여넣으면 돼요.</p>
         <div class="code-bar">1CFFUY</div>
@@ -412,24 +503,24 @@
   </section>
 
   <div class="toolbar">
-    <p class="brandline"><span class="dot"></span>릴스블러 · 이렇게 쓰면 돼요</p>
+    <p class="brandline rv"><span class="dot"></span>릴스블러 · 이렇게 쓰면 돼요</p>
     <ol class="howto">
-      <li><span class="num">1</span><div><b>마음에 드는 활용법 고르기</b><span>검색하거나 묶음을 눌러서 찾아보세요.</span></div></li>
-      <li><span class="num">2</span><div><b>프롬프트 복사 버튼 누르기</b><span>카드 아래 버튼을 누르면 그대로 복사돼요.</span></div></li>
-      <li><span class="num">3</span><div><b>뮤즈에 붙여넣기</b><span>내 상황에 맞게 단어만 바꾸면 돼요. 연결이 필요하면 뮤즈가 안내해요.</span></div></li>
+      <li class="rv rv-sm" style="--d:0ms"><span class="num">1</span><div><b>마음에 드는 활용법 고르기</b><span>검색하거나 묶음을 눌러서 찾아보세요.</span></div></li>
+      <li class="rv rv-sm" style="--d:80ms"><span class="num">2</span><div><b>프롬프트 복사 버튼 누르기</b><span>카드 아래 버튼을 누르면 그대로 복사돼요.</span></div></li>
+      <li class="rv rv-sm" style="--d:160ms"><span class="num">3</span><div><b>뮤즈에 붙여넣기</b><span>내 상황에 맞게 단어만 바꾸면 돼요. 연결이 필요하면 뮤즈가 안내해요.</span></div></li>
     </ol>
-    <label class="search">
+    <label class="search rv">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="100가지에서 검색해 보세요. 예: 예약, 댓글, 가격 감시, 자동 게시" aria-label="활용법 검색" />
     </label>
-    <div class="chips" id="chips" role="group" aria-label="묶음 선택"></div>
+    <div class="chips rv" style="--d:70ms" id="chips" role="group" aria-label="묶음 선택"></div>
   </div>
 
   <section id="new100">
-    <p class="brandline"><span class="dot"></span>릴스블러 · 02 활용법 100가지</p>
-    <h2>뮤즈에서만 되는 <span class="blue">100가지</span></h2>
-    <p class="section-lead">질문하기·캡션 쓰기·PDF 요약·팟캐스트 만들기·문서 정리처럼 다른 AI에서도 되는 건 뺐어요. 앱 연결, 기억, 예약·구매, 지켜보기, 정해진 시간에 일하기, 공간 배포, 내 계정에 올리기처럼 뮤즈의 실행 기능이 꼭 필요한 것만 10개씩 10묶음으로 모았어요. 처음 쓰는 항목은 앱 연결 안내가 먼저 뜰 수 있어요. 연결하면 그다음부터는 말 한마디로 돼요.</p>
-    <p class="count" id="count"></p>
+    <p class="brandline rv"><span class="dot"></span>릴스블러 · 02 활용법 100가지</p>
+    <h2 class="rv" style="--d:60ms">뮤즈에서만 되는 <span class="blue">100가지</span></h2>
+    <p class="section-lead rv" style="--d:120ms">질문하기·캡션 쓰기·PDF 요약·팟캐스트 만들기·문서 정리처럼 다른 AI에서도 되는 건 뺐어요. 앱 연결, 기억, 예약·구매, 지켜보기, 정해진 시간에 일하기, 공간 배포, 내 계정에 올리기처럼 뮤즈의 실행 기능이 꼭 필요한 것만 10개씩 10묶음으로 모았어요. 처음 쓰는 항목은 앱 연결 안내가 먼저 뜰 수 있어요. 연결하면 그다음부터는 말 한마디로 돼요.</p>
+    <p class="count rv" style="--d:160ms" id="count"></p>
     <div id="groups"></div>
     <div class="empty" id="empty">
       <b>찾는 활용법이 없어요</b>
@@ -439,26 +530,26 @@
 
   <section id="rules">
     <div class="rules">
-      <p class="brandline"><span class="dot"></span>릴스블러 규칙</p>
-      <h2>릴스블러 내 규칙 5가지</h2>
-      <p class="section-lead">뮤즈에게 미리 정해 둔 약속이에요. 새 대화를 시작할 때 이대로 말하면, 그때부터 이렇게 움직입니다. 그대로 복사해서 보내도 되고, 내 상황에 맞게 고쳐도 돼요.</p>
-      <button class="rules-copy" id="copyRules" type="button">규칙 5가지 복사하기</button>
+      <p class="brandline rv"><span class="dot"></span>릴스블러 규칙</p>
+      <h2 class="rv" style="--d:60ms">릴스블러 내 규칙 5가지</h2>
+      <p class="section-lead rv" style="--d:120ms">뮤즈에게 미리 정해 둔 약속이에요. 새 대화를 시작할 때 이대로 말하면, 그때부터 이렇게 움직입니다. 그대로 복사해서 보내도 되고, 내 상황에 맞게 고쳐도 돼요.</p>
+      <button class="rules-copy rv rv-sm" style="--d:160ms" id="copyRules" type="button">규칙 5가지 복사하기</button>
       <ol>
-        <li><span class="num">1</span><div><b>사소한 진행 상황은 알리지 않기</b><span>끝났거나, 막혔거나, 승인이 필요할 때만 알려줘.</span></div></li>
-        <li><span class="num">2</span><div><b>급하지 않은 건 저녁 6시에 한 번에</b><span>자잘한 소식은 모아서 한 번만 알려줘.</span></div></li>
-        <li><span class="num">3</span><div><b>결제·예약·대신 보내는 메시지는 승인 먼저</b><span>내용을 보여주고, 내가 승인하면 그때 진행해줘.</span></div></li>
-        <li><span class="num">4</span><div><b>주소·번호·성은 절대 공유 금지</b><span>어디에도 내 개인정보를 내보내지 마.</span></div></li>
-        <li><span class="num">5</span><div><b>헷갈리면 추측 말고 질문 하나만</b><span>애매하면 짐작하지 말고, 딱 하나만 물어봐줘.</span></div></li>
+        <li class="rv rv-sm" style="--d:0ms"><span class="num">1</span><div><b>사소한 진행 상황은 알리지 않기</b><span>끝났거나, 막혔거나, 승인이 필요할 때만 알려줘.</span></div></li>
+        <li class="rv rv-sm" style="--d:70ms"><span class="num">2</span><div><b>급하지 않은 건 저녁 6시에 한 번에</b><span>자잘한 소식은 모아서 한 번만 알려줘.</span></div></li>
+        <li class="rv rv-sm" style="--d:140ms"><span class="num">3</span><div><b>결제·예약·대신 보내는 메시지는 승인 먼저</b><span>내용을 보여주고, 내가 승인하면 그때 진행해줘.</span></div></li>
+        <li class="rv rv-sm" style="--d:210ms"><span class="num">4</span><div><b>주소·번호·성은 절대 공유 금지</b><span>어디에도 내 개인정보를 내보내지 마.</span></div></li>
+        <li class="rv rv-sm" style="--d:280ms"><span class="num">5</span><div><b>헷갈리면 추측 말고 질문 하나만</b><span>애매하면 짐작하지 말고, 딱 하나만 물어봐줘.</span></div></li>
       </ol>
     </div>
   </section>
 
   <section>
-    <p class="brandline"><span class="dot"></span>릴스블러 메모</p>
-    <h2>알아두면 좋은 것</h2>
-    <p class="section-lead">릴스블러가 써 보며 정리한, 잘 쓰는 사람들의 공통점과 기대를 접어야 하는 지점이에요.</p>
+    <p class="brandline rv"><span class="dot"></span>릴스블러 메모</p>
+    <h2 class="rv" style="--d:60ms">알아두면 좋은 것</h2>
+    <p class="section-lead rv" style="--d:120ms">릴스블러가 써 보며 정리한, 잘 쓰는 사람들의 공통점과 기대를 접어야 하는 지점이에요.</p>
     <div class="two">
-      <div class="panel">
+      <div class="panel rv">
         <h3>잘 쓰는 팁 5가지</h3>
         <ol>
           <li><b>상시 업무를 맡기세요.</b> 일회성 채팅보다 “매일 브리핑”, “시간마다 가격 확인”처럼 반복 업무가 강합니다.</li>
@@ -468,7 +559,7 @@
           <li><b>내 저장물에서 시작하세요.</b> 일반 프롬프트보다 내 데이터 기반이 훨씬 잘 먹힙니다.</li>
         </ol>
       </div>
-      <div class="panel">
+      <div class="panel rv" style="--d:90ms">
         <h3>한계도 솔직히</h3>
         <ul>
           <li><b>영상은 짧은 소재예요.</b> 클립당 약 10초, 완성된 편집 영상이 아닙니다.</li>
@@ -484,7 +575,7 @@
 </main>
 
 <footer class="wrap">
-  <div class="foot-box">
+  <div class="foot-box rv">
     <div>
       <p class="fbrand">릴스블러</p>
       <p>뮤즈에서만 되는 활용법 100가지, 10개씩 10묶음으로 정리했어요.<br>
@@ -496,7 +587,7 @@
       <button id="copyCodeFoot" type="button">릴스블러 초대 코드 복사하기</button>
     </div>
   </div>
-  <p class="foot-note">릴스블러 · Muse 활용법 모음 · @reels_veler</p>
+  <p class="foot-note rv rv-sm" style="--d:80ms">릴스블러 · Muse 활용법 모음 · @reels_veler</p>
 </footer>
 
 <script>
@@ -555,16 +646,19 @@ GROUPS.forEach(function(g, gi){
   sec.className = "group";
   sec.dataset.group = g.key;
   sec.innerHTML =
-    '<div class="group-head"><span class="gnum">' + (gi+1) + '</span>' +
+    '<div class="group-head rv"><span class="gnum">' + (gi+1) + '</span>' +
     "<h3></h3>" +
     '<span class="gbrand">릴스블러</span><span class="gcount">10개 묶음 · ' + (gi*10+1) + "–" + (gi*10+10) + "번</span></div>" +
-    '<p class="group-desc"></p><div class="grid"></div>';
+    '<p class="group-desc rv rv-sm" style="--d:70ms"></p><div class="grid"></div>';
   sec.querySelector("h3").textContent = g.name;
   sec.querySelector(".group-desc").textContent = g.desc;
   var grid = sec.querySelector(".grid");
-  g.items.forEach(function(it){
+  g.items.forEach(function(it, ii){
     counter++;
-    grid.appendChild(makeCard(String(counter).padStart(3,"0"), g.name, it, g.key));
+    var card = makeCard(String(counter).padStart(3,"0"), g.name, it, g.key);
+    card.classList.add("rv");
+    card.style.setProperty("--d", ((ii % 3) * 70) + "ms");
+    grid.appendChild(card);
   });
   groupsEl.appendChild(sec);
   groupSections.push(sec);
@@ -586,14 +680,16 @@ var countEl = document.getElementById("count");
 var emptyEl = document.getElementById("empty");
 var activeCat = "all";
 
-function applyFilter(){
+var popTimer = null;
+function applyFilter(animate){
   var q = qEl.value.trim().toLowerCase();
   var shown = 0;
+  var shownCards = [];
   allCards.forEach(function(card){
     var match = (activeCat === "all" || card.dataset.group === activeCat) &&
                 (!q || card.dataset.text.indexOf(q) !== -1);
     card.hidden = !match;
-    if (match) shown++;
+    if (match){ shown++; shownCards.push(card); }
   });
   groupSections.forEach(function(sec){
     var any = Array.prototype.some.call(sec.querySelectorAll(".card"), function(c){ return !c.hidden; });
@@ -601,6 +697,24 @@ function applyFilter(){
   });
   countEl.innerHTML = "활용법 100가지 중 <b>" + shown + "가지</b> 보여드리고 있어요";
   emptyEl.classList.toggle("show", shown === 0);
+  if (animate && document.documentElement.classList.contains("motion")){
+    shownCards.forEach(function(card){
+      card.classList.remove("rv", "rv-sm", "in", "pop");
+      card.style.removeProperty("--d");
+    });
+    void document.body.offsetWidth;
+    shownCards.forEach(function(card, i){
+      card.style.setProperty("--pd", Math.min(i, 14) * 35 + "ms");
+      card.classList.add("pop");
+    });
+    clearTimeout(popTimer);
+    popTimer = setTimeout(function(){
+      shownCards.forEach(function(card){
+        card.classList.remove("pop");
+        card.style.removeProperty("--pd");
+      });
+    }, 1500);
+  }
 }
 chipsEl.addEventListener("click", function(e){
   var chip = e.target.closest(".chip");
@@ -609,9 +723,9 @@ chipsEl.addEventListener("click", function(e){
   Array.prototype.forEach.call(this.children, function(c){
     c.setAttribute("aria-pressed", c === chip ? "true" : "false");
   });
-  applyFilter();
+  applyFilter(true);
 });
-qEl.addEventListener("input", applyFilter);
+qEl.addEventListener("input", function(){ applyFilter(); });
 applyFilter();
 
 document.getElementById("copyCode").addEventListener("click", function(){
@@ -630,6 +744,30 @@ var RULES_TEXT = "뮤즈, 앞으로 이 다섯 가지를 지켜줘.\n"
 document.getElementById("copyRules").addEventListener("click", function(){
   copyText(RULES_TEXT, this, "규칙 5가지 복사하기");
 });
+
+/* 스크롤 등장: 화면에 들어오면 살짝 떠오르고, 끝나면 클래스를 떼어냄 */
+(function(){
+  if (!document.documentElement.classList.contains("motion")) return;
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(els, function(el){ el.classList.remove("rv", "rv-sm"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      el.classList.add("in");
+      var d = parseInt(el.style.getPropertyValue("--d"), 10) || 0;
+      setTimeout(function(){
+        el.classList.remove("rv", "rv-sm", "in");
+        el.style.removeProperty("--d");
+      }, 820 + d);
+    });
+  }, {threshold: 0.05, rootMargin: "0px 0px 10% 0px"});
+  Array.prototype.forEach.call(els, function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
