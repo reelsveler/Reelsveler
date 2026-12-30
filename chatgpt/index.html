@@ -44,12 +44,50 @@ body{
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; word-break:keep-all;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
-.aura{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}
-.aura i{position:absolute; border-radius:50%; filter:blur(90px); opacity:.55}
-.aura i:nth-child(1){width:420px;height:420px;background:#ced3f5;top:-140px;left:-120px}
-.aura i:nth-child(2){width:380px;height:380px;background:#f5d8de;top:6%;right:-150px}
-.aura i:nth-child(3){width:360px;height:360px;background:#cce5db;top:48%;left:-170px}
-.aura i:nth-child(4){width:340px;height:340px;background:#fadece;bottom:-120px;right:-110px}
+/* 배경 장식: 모서리에 걸친 유리 원판과 흰 빛 웅덩이 (뮤즈·피클·캡컷과 같은 배치, 챗GPT 흑백 톤) */
+.aura{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aura i{position:absolute;border-radius:50%}
+.aura i:nth-child(1){width:560px;height:560px;top:-300px;left:-240px;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(214,214,222,.16) 60%,rgba(168,168,182,.28));
+  border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 0 0 16px rgba(205,205,216,.10),inset 0 3px 10px rgba(255,255,255,.9),
+    inset 0 -18px 34px rgba(120,122,138,.22),0 24px 48px rgba(96,100,118,.16)}
+.aura i:nth-child(2){width:330px;height:330px;top:6%;right:-170px;
+  background:linear-gradient(150deg,rgba(255,255,255,.6),rgba(220,220,228,.2) 62%,rgba(168,168,182,.3));
+  border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 0 0 12px rgba(205,205,216,.10),inset 0 3px 10px rgba(255,255,255,.9),
+    inset 0 -14px 28px rgba(120,122,138,.22),0 22px 44px rgba(96,100,118,.15)}
+.aura i:nth-child(3){width:430px;height:430px;top:44%;left:-290px;
+  background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(214,214,222,.14) 60%,rgba(168,168,182,.24));
+  border:1.5px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 0 0 14px rgba(205,205,216,.09),inset 0 3px 10px rgba(255,255,255,.85),
+    inset 0 -16px 30px rgba(120,122,138,.2),0 22px 44px rgba(96,100,118,.14)}
+.aura i:nth-child(4){width:380px;height:380px;top:66%;right:-250px;
+  background:linear-gradient(150deg,rgba(255,255,255,.52),rgba(220,220,228,.16) 62%,rgba(168,168,182,.26));
+  border:1.5px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 0 0 13px rgba(205,205,216,.09),inset 0 3px 10px rgba(255,255,255,.88),
+    inset 0 -15px 29px rgba(120,122,138,.21),0 22px 44px rgba(96,100,118,.14)}
+.aura i:nth-child(5){width:480px;height:480px;bottom:-320px;left:14%;
+  background:linear-gradient(150deg,rgba(255,255,255,.48),rgba(214,214,222,.13) 60%,rgba(168,168,182,.22));
+  border:1.5px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 0 0 15px rgba(205,205,216,.08),inset 0 3px 10px rgba(255,255,255,.82),
+    inset 0 -17px 32px rgba(120,122,138,.19),0 22px 44px rgba(96,100,118,.13)}
+.aura i:nth-child(6){width:520px;height:520px;bottom:-340px;right:-230px;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(214,214,222,.16) 60%,rgba(168,168,182,.28));
+  border:1.5px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 0 0 16px rgba(205,205,216,.10),inset 0 3px 10px rgba(255,255,255,.9),
+    inset 0 -18px 34px rgba(120,122,138,.22),0 24px 48px rgba(96,100,118,.16)}
+.aura i:nth-child(7){width:720px;height:440px;background:#ffffff;top:-200px;left:32%;opacity:.75;filter:blur(90px)}
+.aura i:nth-child(8){width:580px;height:440px;background:#ffffff;top:36%;right:-200px;opacity:.5;filter:blur(95px)}
+.aura i:nth-child(9){width:640px;height:460px;background:#ffffff;bottom:-220px;left:-180px;opacity:.55;filter:blur(95px)}
+@media (max-width:760px){
+  .aura i:nth-child(1){width:400px;height:400px;top:-220px;left:-200px}
+  .aura i:nth-child(2){width:250px;height:250px;right:-150px}
+  .aura i:nth-child(6){width:400px;height:400px;bottom:-260px;right:-190px}
+  .aura i:nth-child(7){width:460px;left:4%}
+  .aura i:nth-child(8){width:400px;right:-220px}
+  .aura i:nth-child(9){width:420px;left:-220px}
+}
 .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:36px 24px 72px}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer;min-height:36px;color:inherit;-webkit-appearance:none;appearance:none}
@@ -236,8 +274,11 @@ footer a{color:var(--sub);font-weight:700;text-underline-offset:3px}
    specular sheen across the upper face, soft shadow pooling below.
    Black/grey only, so the volume reads as material, not decoration. */
 body{background:
-  radial-gradient(110% 46% at 50% -6%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 58%),
-  linear-gradient(180deg,#f8fafd 0%,#f1f4f9 52%,#ecf0f6 100%)}
+  radial-gradient(900px 520px at 50% -80px,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+  radial-gradient(760px 520px at 92% 34%,rgba(255,255,255,.55),rgba(255,255,255,0) 72%),
+  radial-gradient(820px 560px at 4% 72%,rgba(255,255,255,.6),rgba(255,255,255,0) 74%),
+  linear-gradient(180deg,#f6f7f9 0%,#eceef2 26%,#f4f5f8 52%,#e9ebf0 78%,#f5f6f8 100%)}
+::selection{background:#d8d8e0}
 h1{font-weight:900;text-shadow:0 1px 0 rgba(255,255,255,.75),0 14px 34px rgba(22,22,24,.10)}
 .brand img.profile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),
   0 2px 4px rgba(22,22,24,.14),0 10px 22px -6px rgba(22,22,24,.28)}
@@ -512,7 +553,7 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
 </style>
 </head>
 <body>
-<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="wrap">
 
   <header class="hero">
