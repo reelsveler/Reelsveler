@@ -532,6 +532,110 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
     0 8px 18px -6px rgba(30,34,44,.16)}
 .term-num{border-radius:999px}
 
+
+/* ---- subtle premium motion ----
+   Slow, small, and mostly on entry: a gentle hero rise, the mock
+   conversation arriving in order, a quiet preview bar, glass discs
+   drifting behind, and sections easing in as they are reached.
+   Nothing loops loudly; movement stays under a few pixels. */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes driftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(20px,14px,0)}}
+@keyframes driftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16px,18px,0)}}
+@keyframes barSlide{from{transform:translateX(-130%)}to{transform:translateX(330%)}}
+@keyframes dotPulse{0%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 3px rgba(22,22,24,.3),0 0 0 0 rgba(22,22,24,.16)}
+  70%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 3px rgba(22,22,24,.3),0 0 0 9px rgba(22,22,24,0)}
+  100%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 3px rgba(22,22,24,.3),0 0 0 0 rgba(22,22,24,0)}}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes flashPulse{0%{box-shadow:0 0 0 0 rgba(22,22,24,.35),var(--shadow)}
+  100%{box-shadow:0 0 0 14px rgba(22,22,24,0),var(--shadow)}}
+@keyframes lineDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sheenSweep{0%,55%{transform:translateX(-130%) skewX(-14deg);opacity:0}
+  68%{opacity:1}82%,100%{transform:translateX(240%) skewX(-14deg);opacity:0}}
+
+/* background glass discs drift very slowly */
+.aura i:nth-child(1){animation:driftA 19s ease-in-out infinite alternate}
+.aura i:nth-child(2){animation:driftB 16s ease-in-out infinite alternate}
+.aura i:nth-child(3){animation:driftB 22s ease-in-out infinite alternate}
+.aura i:nth-child(4){animation:driftA 18s ease-in-out infinite alternate}
+.aura i:nth-child(5){animation:driftA 24s ease-in-out infinite alternate}
+.aura i:nth-child(6){animation:driftB 20s ease-in-out infinite alternate}
+.aura i:nth-child(7){animation:driftA 26s ease-in-out infinite alternate}
+.aura i:nth-child(8){animation:driftB 24s ease-in-out infinite alternate}
+.aura i:nth-child(9){animation:driftA 28s ease-in-out infinite alternate}
+
+/* hero arrives in a short stagger, then the tile floats almost imperceptibly */
+.hero-copy .brand{animation:riseIn .7s var(--ease) backwards}
+.tile{animation:riseIn .8s var(--ease) .08s backwards}
+.tile::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:46%;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));
+  animation:sheenSweep 9s ease-in-out 2.2s infinite}
+
+/* 아이콘 모션 — 모든 아이콘 똑같이: 은은하게 빛나는 숨결.
+   같은 키프레임·같은 속도·같은 시작 시점으로 위상까지 일치시켜
+   히어로와 목업 속 아이콘이 한 몸처럼 함께 반짝인다.
+   빛은 흰 하이라이트와 부드러운 회색 후광으로만, 과하지 않게. */
+@keyframes iconIn{from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:scale(1)}}
+@keyframes iconGlow{
+  0%,100%{transform:translateY(0) scale(1);
+    filter:brightness(1)
+      drop-shadow(0 2px 2px rgba(22,22,24,.10))
+      drop-shadow(0 6px 12px rgba(22,22,24,.12))
+      drop-shadow(0 0 0 rgba(255,255,255,0))}
+  50%{transform:translateY(-2px) scale(1.015);
+    filter:brightness(1.07)
+      drop-shadow(0 3px 3px rgba(22,22,24,.08))
+      drop-shadow(0 10px 18px rgba(22,22,24,.10))
+      drop-shadow(0 0 14px rgba(255,255,255,.85))}}
+.tile img,.mock-head img,.draft img{transform-origin:center;will-change:transform,filter;
+  animation:iconGlow 5.5s ease-in-out 1.3s infinite}
+.tile img{animation:iconIn 1.1s var(--ease) .15s backwards,
+    iconGlow 5.5s ease-in-out 1.3s infinite}
+.kicker{animation:riseIn .7s var(--ease) .16s backwards}
+h1{animation:riseIn .75s var(--ease) .22s backwards}
+.lead{animation:riseIn .75s var(--ease) .3s backwards}
+/* CTA는 등장 애니메이션 없이 바로 보이게 — 눌러야 하는 버튼이 늦게 나타나지 않도록 */
+.mock{animation:riseIn .85s var(--ease) .18s backwards}
+.mock .bubble.me{animation:bubbleIn .65s var(--ease) .55s backwards}
+.mock .bubble.ai{animation:bubbleIn .65s var(--ease) .78s backwards}
+.mock .draft{animation:bubbleIn .65s var(--ease) 1s backwards}
+.dot{animation:dotPulse 2.8s ease-out 1.4s infinite}
+
+/* preview bar inside the mock, echoing a video timeline */
+.mock-bar{height:6px;border-radius:999px;background:rgba(22,22,24,.09);overflow:hidden;margin:16px 2px 2px;
+  box-shadow:inset 0 1px 2px rgba(22,22,24,.08)}
+.mock-bar i{display:block;width:30%;height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#4a4a50,#1c1c1f);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  animation:barSlide 3.8s ease-in-out 1.2s infinite alternate}
+
+/* scroll reveal (class added by script only, so no-JS still shows everything) */
+:where(.reveal){opacity:.4;transform:translateY(14px)}
+:where(.reveal.in){opacity:1;transform:translateY(0)}
+.sec-head,.card,.search-box,.tabs,nav.chips,footer{transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.term{transition:opacity .7s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+.term:hover{transform:translateY(-2px)}
+.warn-list li{transition:opacity .7s var(--ease),transform .45s var(--ease),box-shadow .45s var(--ease)}
+.warn-list li:hover{transform:translateY(-2px)}
+.core-grid{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.core-grid.in .core-item{animation:riseIn .7s var(--ease) backwards}
+.core-grid.in .core-item:nth-child(2){animation-delay:.07s}
+.core-grid.in .core-item:nth-child(3){animation-delay:.14s}
+.core-grid.in .core-item:nth-child(4){animation-delay:.21s}
+.card.in ol.steps li{animation:riseIn .65s var(--ease) backwards}
+.card.in ol.steps li:nth-child(2){animation-delay:.1s}
+.card.in ol.steps li:nth-child(3){animation-delay:.2s}
+ol.steps li::before{transform-origin:top}
+.card.in ol.steps li::before{animation:lineDraw .9s var(--ease) .15s backwards}
+
+/* filtering / searching: shown cards settle in with a short stagger */
+.term.pop{animation:popIn .5s var(--ease) backwards}
+.term.flash{outline:none;animation:flashPulse 1.6s ease-out 2}
+.copy-btn.done{animation:popIn .35s var(--ease)}
+.search-box{transition:opacity .75s var(--ease),transform .75s var(--ease),box-shadow .35s var(--ease)}
+.search-box:focus-within{transform:translateY(-1px)}
+
 @media (max-width:680px){
   .wrap{padding:20px 16px 52px}
   .hero{grid-template-columns:1fr;gap:28px;padding-top:8px}
@@ -548,7 +652,8 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  :where(.reveal){opacity:1;transform:none}
 }
 </style>
 </head>
@@ -584,6 +689,7 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
         <div><b>001 · ONE PAGER</b><span>긴 자료를 한 장에 담는 요약 보고서</span></div>
         <span class="num">100</span>
       </div>
+      <div class="mock-bar"><i></i></div>
     </div>
   </header>
 
@@ -1922,7 +2028,8 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
   var empty = document.getElementById("empty");
   var activeFilter = "all";
 
-  function apply(){
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function apply(animate){
     var q = search.value.trim().toLowerCase();
     var shown = 0;
     items.forEach(function(item){
@@ -1930,7 +2037,17 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
       var okSearch = !q || item.getAttribute("data-search").indexOf(q) !== -1;
       var show = okCat && okSearch;
       item.hidden = !show;
-      if (show) shown++;
+      if (show) {
+        if (animate && !reduceMotion && shown < 14) {
+          item.classList.add("in");
+          item.classList.remove("pop");
+          void item.offsetWidth;
+          item.style.animationDelay = Math.min(shown * 26, 260) + "ms";
+          item.classList.add("pop");
+        }
+        if (animate) item.classList.add("in");
+        shown++;
+      }
     });
     empty.hidden = shown !== 0;
     clearBtn.hidden = !q;
@@ -1943,11 +2060,11 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
       tabs.forEach(function(t){ t.setAttribute("aria-pressed","false"); });
       tab.setAttribute("aria-pressed","true");
       activeFilter = tab.getAttribute("data-filter");
-      apply();
+      apply(true);
     });
   });
-  search.addEventListener("input", apply);
-  clearBtn.addEventListener("click", function(){ search.value = ""; apply(); search.focus(); });
+  search.addEventListener("input", function(){ apply(true); });
+  clearBtn.addEventListener("click", function(){ search.value = ""; apply(true); search.focus(); });
   apply();
 
   document.querySelectorAll("[data-jump]").forEach(function(btn){
@@ -1959,12 +2076,46 @@ nav.chips{border-radius:999px;border-color:rgba(255,255,255,.85);
       apply();
       var target = document.getElementById("term-" + num);
       if (target) {
+        target.classList.add("in");
         target.scrollIntoView({behavior:"instant", block:"start"});
         target.classList.add("flash");
         setTimeout(function(){ target.classList.remove("flash"); }, 1800);
       }
     });
   });
+
+  /* gentle scroll reveal */
+  var revealEls = document.querySelectorAll(
+    "nav.chips, .sec-head, .card, .core-grid, .search-box, .tabs, .term, .warn-list li, footer");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.08, rootMargin: "0px 0px 12% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* draft counter 0 -> 100, once */
+  var numEl = document.querySelector(".draft .num");
+  if (numEl && !reduceMotion) {
+    var start = null;
+    numEl.textContent = "0";
+    function tick(ts){
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / 1150, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      numEl.textContent = String(Math.round(eased * 100));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    setTimeout(function(){ requestAnimationFrame(tick); }, 1050);
+  }
 })();
 </script>
 </body>
