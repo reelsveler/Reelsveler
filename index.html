@@ -670,15 +670,15 @@
       <div class="body">
         <div class="curri">
           <div class="curri-head"><span class="badge type">기초반</span><span class="curri-name">AI 콘텐츠 클래스 원데이</span></div>
-          <p><b>교육 대상</b>AI 입문자, 프롬프트 복사만 해본 분</p>
-          <p><b>교육 내용</b>프롬프트 설계 · 카드뉴스 · 모션그래픽 영상</p>
-          <p><b>교육 목표</b>내 프롬프트로 카드뉴스·영상 완성, 바로 써먹기</p>
+          <p><b>교육 대상</b>AI 입문자 또는 다른 사람의 프롬프트를 활용하는 단계인 분</p>
+          <p><b>교육 내용</b>프롬프트 이해 및 설계, 카드뉴스, 모션그래픽 영상 제작</p>
+          <p><b>교육 목표</b>목적에 맞는 프롬프트를 직접 설계해 카드뉴스와 모션그래픽 영상 결과물을 직접 만들어 보고, 실생활과 업무에 바로 활용할 수 있는 역량을 기릅니다.</p>
         </div>
         <div class="curri">
           <div class="curri-head"><span class="badge type int">중급반</span><span class="curri-name">AI 에이전트·자동화 4주 과정</span></div>
-          <p><b>교육 대상</b>프롬프트·콘텐츠 제작 가능, 자동화까지 넓히고 싶은 분</p>
-          <p><b>교육 내용</b>바이브코딩 · AI 에이전트 · 영상 자동화 · 사이트 제작 · 클로드 코드</p>
-          <p><b>교육 목표</b>반복 업무는 AI에게, 내 자동화 시스템 직접 구축</p>
+          <p><b>교육 대상</b>프롬프트 설계와 AI 콘텐츠 제작이 가능하며, 업무 자동화로 활용 범위를 확장하고 싶은 분</p>
+          <p><b>교육 내용</b>바이브코딩, AI 에이전트 업무 자동화, 영상 자동화, 사이트 제작, 클로드 코드 전반적인 자동화 시스템 설계</p>
+          <p><b>교육 목표</b>반복적인 업무를 AI에 위임하고, 개인 및 비즈니스에 최적화된 자동화 시스템을 직접 설계하고 구축하는 역량을 기릅니다.</p>
         </div>
       </div>
     </details>
@@ -721,7 +721,7 @@
 <script>
 /* =====================================================================
    수업 데이터 — 여기만 고치면 목록이 바뀝니다.
-   form: 'basic' | 'intermediate' | 'interThu'  (아래 FORMS 의 키)
+   form: 'basic' | 'intermediate' | 'interThu' | 'reels' | 'capcut'  (아래 FORMS 의 키)
    ===================================================================== */
 const COURSES = [
   {
@@ -780,7 +780,7 @@ const COURSES = [
   },
   {
     id: 'reels-weekday',
-    form: 'basic',
+    form: 'reels',
     type: '릴스',
     typeClass: 'type reels',
     status: '',
@@ -798,7 +798,7 @@ const COURSES = [
   },
   {
     id: 'capcut-weekday',
-    form: 'basic',
+    form: 'capcut',
     type: '캡컷',
     typeClass: 'type capcut',
     status: '',
@@ -857,6 +857,32 @@ const FORMS = {
       source:  'entry.1307805548',
       wish:    'entry.1868433635',
       agree:   'entry.1796444508'
+    }
+  },
+  reels: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLScCOBVQ-1hLL9P1NCuJ7LUQzqZ8hoQgdlLBQBOX_MM8cGaMYQ/formResponse',
+    entries: {
+      course:  'entry.183684830',
+      name:    'entry.1602182549',
+      contact: 'entry.1927778676',
+      who:     'entry.2042097410',
+      mode:    'entry.347504335',
+      source:  'entry.785771479',
+      wish:    'entry.1424983772',
+      agree:   'entry.1297186591'
+    }
+  },
+  capcut: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSfPonCfOk9ZXQy2APz7Ml6Euij_8LT_pAWsESdKpOHAlWvLzQ/formResponse',
+    entries: {
+      course:  'entry.1450213309',
+      name:    'entry.2117594294',
+      contact: 'entry.445133875',
+      who:     'entry.1032237985',
+      mode:    'entry.1248158676',
+      source:  'entry.462944920',
+      wish:    'entry.1311641295',
+      agree:   'entry.1272327514'
     }
   }
 };
